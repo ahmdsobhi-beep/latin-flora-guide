@@ -32,9 +32,130 @@
         .wave-bar { animation: pulseWave 0.7s infinite ease-in-out; }
         .wave-bar:nth-child(2) { animation-delay: 0.15s; }
         .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+
+        /* نافذة الصلاة على النبي ﷺ */
+        .salawat-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+        .salawat-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .salawat-card {
+            background: #ffffff;
+            border: 2px solid #10b981;
+            border-radius: 1.5rem;
+            padding: 2.25rem 2rem;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(6, 95, 70, 0.25);
+            transform: scale(0.92) translateY(12px);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .salawat-overlay.show .salawat-card {
+            transform: scale(1) translateY(0);
+        }
+        .salawat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #059669, #10b981, #d97706, #10b981, #059669);
+        }
+        .salawat-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.25rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 1.5px solid #a7f3d0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #059669;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+        .salawat-text {
+            font-size: 1.55rem;
+            font-weight: 800;
+            line-height: 1.9;
+            color: #064e3b;
+            margin-bottom: 1.75rem;
+            letter-spacing: 0;
+        }
+        .salawat-btn {
+            background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 0.9rem;
+            padding: 0.85rem 2.25rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -4px rgba(5, 150, 105, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            font-family: inherit;
+        }
+        .salawat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -4px rgba(5, 150, 105, 0.5);
+            filter: brightness(1.05);
+        }
+        .salawat-btn:active {
+            transform: translateY(0);
+        }
+        html.dark .salawat-card {
+            background: #1e293b;
+            border-color: #059669;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+        html.dark .salawat-icon {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+            border-color: #10b981;
+            color: #6ee7b7;
+        }
+        html.dark .salawat-text {
+            color: #ecfdf5;
+        }
     </style>
 </head>
 <body class="bg-emerald-50/40 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- نافذة الصلاة على النبي ﷺ -->
+    <div id="salawatModal" class="salawat-overlay" role="dialog" aria-modal="true" aria-labelledby="salawatTitle">
+        <div class="salawat-card">
+            <div class="salawat-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    <path d="M19 3v4"/>
+                    <path d="M21 5h-4"/>
+                </svg>
+            </div>
+            <h2 id="salawatTitle" class="salawat-text">
+                اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ ﷺ
+            </h2>
+            <button type="button" id="closeSalawatBtn" class="salawat-btn">
+                عَلَيْهِ الصَّلَاةُ وَالسَّلَامُ
+            </button>
+        </div>
+    </div>
 
     <!-- الشريط العلوي -->
     <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-emerald-100 dark:border-slate-800 shadow-xs">
@@ -174,6 +295,35 @@
     </div>
 
     <script>
+        // تفعيل نافذة الصلاة على النبي ﷺ في كل زيارة
+        (function () {
+            const modal = document.getElementById('salawatModal');
+            const closeBtn = document.getElementById('closeSalawatBtn');
+            if (!modal || !closeBtn) return;
+
+            function openSalawat() {
+                requestAnimationFrame(() => modal.classList.add('show'));
+            }
+
+            function closeSalawat() {
+                modal.classList.remove('show');
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', openSalawat);
+            } else {
+                openSalawat();
+            }
+
+            closeBtn.addEventListener('click', closeSalawat);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeSalawat();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('show')) closeSalawat();
+            });
+        })();
+
         // حماية التخزين المحلي في المتصفحات المقيدة
         const safeStorage = {
             get(key) {
@@ -1328,6 +1478,10 @@
             async function buildStandaloneHtmlString() {
                 const audioMap = await collectEmbeddedAudioMap();
                 let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                html = html.replace(
+                    /(<div id="salawatModal"[^>]*class=")[^"]*(")/,
+                    '$1salawat-overlay$2'
+                );
                 html = html.replace(
                     /(<div id="devStudioModal"[^>]*class=")[^"]*(")/,
                     '$1hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto$2'
