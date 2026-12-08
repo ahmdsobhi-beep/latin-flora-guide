@@ -34,22 +34,22 @@
         .wave-bar:nth-child(3) { animation-delay: 0.3s; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-emerald-50/40 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
     <!-- الشريط العلوي -->
-    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs">
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-emerald-100 dark:border-slate-800 shadow-xs">
         <div class="max-w-5xl mx-auto px-4 py-3">
             <div class="flex items-center justify-between gap-2 flex-wrap">
                 <div class="flex items-center gap-3">
                     <!-- أيقونة الكتاب (5 ضغطات متتالية تفتح استوديو المطور) -->
-                    <button id="secretStudioTrigger" type="button" title="موسوعة النباتات" class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 active:scale-95 transition select-none">
+                    <button id="secretStudioTrigger" type="button" title="موسوعة النباتات" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 active:scale-95 transition select-none">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                         </svg>
                     </button>
                     <div>
                         <h1 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">موسوعة نطق الأسماء العلمية للنباتات</h1>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">21 عائلة نباتية • 71 نباتاً بالصوت البشري</p>
+                        <p class="text-xs text-emerald-700/80 dark:text-emerald-400 font-semibold">21 عائلة نباتية • 74 نباتاً بالصوت البشري</p>
                     </div>
                 </div>
 
@@ -60,7 +60,7 @@
                         <span id="autoFetchAudioText">تحميل الصوتيات تلقائياً</span>
                     </button>
 
-                    <label id="publicZipUploadLabel" class="cursor-pointer px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-bold flex items-center gap-1.5 hover:bg-sky-100 transition">
+                    <label id="publicZipUploadLabel" class="hidden cursor-pointer px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-bold flex items-center gap-1.5 hover:bg-sky-100 transition">
                         <span>📦</span>
                         <span id="publicZipUploadText">رفع ملف الصوتيات</span>
                         <input id="publicZipBundleInput" type="file" accept=".zip" class="hidden">
@@ -80,6 +80,14 @@
                         1.0x
                     </button>
 
+                    <button id="volumeBoostBtn" type="button" title="تبديل مستوى الصوت بين 100% و 300%" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold hover:bg-emerald-100 transition latin-text">
+                        🔊 100%
+                    </button>
+
+                    <select id="englishVoiceSelect" title="اختيار صوت نطق الإنجليزية" class="max-w-[155px] truncate px-2.5 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-xs font-bold outline-none cursor-pointer transition latin-text">
+                        <option value="auto">🎙️ EN: تلقائي</option>
+                    </select>
+
                     <button id="quizToggleBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold hover:bg-amber-100 transition">
                         وضع الاختبار
                     </button>
@@ -93,8 +101,8 @@
 
             <!-- شريط البحث -->
             <div class="mt-3 relative">
-                <input id="searchInput" type="text" placeholder="ابحث بالاسم العربي، الاسم العلمي اللاتيني، أو اسم العائلة..." class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 text-sm outline-none transition">
-                <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input id="searchInput" type="text" placeholder="ابحث بالاسم العربي، الإنجليزي، الاسم العلمي اللاتيني، أو اسم العائلة..." class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-emerald-100 dark:border-slate-700 focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 text-sm outline-none transition">
+                <svg class="w-4 h-4 text-emerald-600/70 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 <button id="clearSearchBtn" type="button" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold px-1.5 py-0.5 rounded-lg">✕</button>
             </div>
 
@@ -108,14 +116,14 @@
         <div id="catalogContainer" class="space-y-8"></div>
 
         <!-- حالة عدم وجود نتائج -->
-        <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+        <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-emerald-100 dark:border-slate-800">
             <p class="text-lg font-bold text-slate-700 dark:text-slate-300">لا توجد نتائج مطابقة لبحثك</p>
             <p class="text-xs text-slate-500 mt-1">جرب البحث بكلمة أخرى أو اختر "الكل" من شريط العائلات</p>
         </div>
     </main>
 
     <!-- التذييل -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <footer class="border-t border-emerald-100 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
         اضغط على أي بطاقة نبات أو عنوان عائلة لسماع النطق العلمي البشري مباشرة
     </footer>
 
@@ -162,66 +170,6 @@
                     <span>📋 نسخ كود HTML المدمج بالصوتيات (للصق المباشر في Google Sites)</span>
                 </button>
             </div>
-
-            <!-- إعداد رابط التحميل التلقائي للطلاب -->
-            <div class="mt-4 p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 space-y-2">
-                <label class="block text-xs font-bold text-sky-900 dark:text-sky-200">🔗 رابط ملف الصوتيات المباشر (ZIP) للتحميل التلقائي للطلاب:</label>
-                <div class="flex gap-2">
-                    <input id="remoteZipUrlInput" type="url" dir="ltr" placeholder="https://example.com/audio_bundle.zip" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-sky-300 dark:border-sky-700 text-xs latin-text outline-none">
-                    <button id="saveRemoteUrlBtn" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold whitespace-nowrap">حفظ واختبار الرابط</button>
-                </div>
-                <p class="text-[11px] text-sky-700 dark:text-sky-300">عند وضع رابط مباشر (مثل GitHub Releases)، سيقوم الموقع بجلب الصوتيات تلقائياً عند فتح الصفحة أو عند ضغط المستخدم على الزر.</p>
-            </div>
-
-            <!-- محرر التوقيت والموجة الصوتية -->
-            <div class="mt-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <label class="text-xs font-bold text-slate-700 dark:text-slate-300">اختر العائلة أو النبات للمراجعة:</label>
-                    <select id="studioClipSelect" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold outline-none"></select>
-                </div>
-
-                <!-- الموجة الصوتية -->
-                <div class="relative bg-slate-900 rounded-xl p-2 border border-slate-700">
-                    <div class="flex justify-between text-[10px] text-slate-400 latin-text mb-1">
-                        <span id="wfWindowStart">00:00.00</span>
-                        <span>اسحب بالماوس على الموجة لتحديد المقطع</span>
-                        <span id="wfWindowEnd">00:05.00</span>
-                    </div>
-                    <canvas id="waveformCanvas" class="w-full h-24 rounded-lg cursor-crosshair block"></canvas>
-                </div>
-
-                <!-- حقول البداية والنهاية -->
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <div class="text-[11px] font-bold text-slate-500 mb-1">وقت البداية (MM:SS.ms)</div>
-                        <div class="flex items-center gap-1">
-                            <button type="button" data-adjust="start:-0.05" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">-0.05</button>
-                            <input id="studioStartInput" type="text" class="w-full text-center text-xs font-bold latin-text bg-transparent border-b border-slate-300 dark:border-slate-600 py-1 outline-none" value="00:03.90">
-                            <button type="button" data-adjust="start:0.05" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">+0.05</button>
-                        </div>
-                    </div>
-
-                    <div class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <div class="text-[11px] font-bold text-slate-500 mb-1">وقت النهاية (MM:SS.ms)</div>
-                        <div class="flex items-center gap-1">
-                            <button type="button" data-adjust="end:-0.05" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">-0.05</button>
-                            <input id="studioEndInput" type="text" class="w-full text-center text-xs font-bold latin-text bg-transparent border-b border-slate-300 dark:border-slate-600 py-1 outline-none" value="00:05.65">
-                            <button type="button" data-adjust="end:0.05" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">+0.05</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- أزرار التنقل والتشغيل -->
-                <div class="flex items-center justify-between gap-2 pt-1">
-                    <button id="studioPrevBtn" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">السابق</button>
-                    <button id="studioPlayClipBtn" type="button" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">▶ تشغيل المقطع الحالي</button>
-                    <button id="studioNextBtn" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">التالي</button>
-                </div>
-
-                <div class="pt-1 text-left">
-                    <button id="copyTimestampsJsonBtn" type="button" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline">📋 نسخ التوقيتات كـ JSON</button>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -236,7 +184,7 @@
             }
         };
 
-        // قاعدة بيانات العائلات الـ 21 والنباتات الـ 71
+        // قاعدة بيانات العائلات الـ 21 والنباتات الـ 74
         const BOTANICAL_DATA = [
             {
                 id: 'fam-1',
@@ -244,21 +192,21 @@
                 scientificFamily: 'Poaceae (Gramineae)',
                 phoneticFamily: 'Po-a-ce-ae / بو-آ-سي-إي',
                 plants: [
-                    { id: 'p-1', arabic: 'القمح', scientific: 'Triticum sp.', phonetic: 'Tri-ti-cum / تْري-تي-كَم' },
-                    { id: 'p-2', arabic: 'الشعير', scientific: 'Hordeum sp.', phonetic: 'Hor-de-um / هور-دي-أَم' },
-                    { id: 'p-3', arabic: 'الأرز', scientific: 'Oryza sativa', phonetic: 'O-ry-za sa-ti-va / أو-راي-زا سا-تي-فا' },
-                    { id: 'p-4', arabic: 'الذرة الشامية', scientific: 'Zea mays', phonetic: 'Ze-a mays / زي-آ مايز' },
-                    { id: 'p-5', arabic: 'الذرة الرفيعة', scientific: 'Sorghum vulgare', phonetic: 'Sor-ghum vul-ga-re / سور-غَم فُل-جا-ري' },
-                    { id: 'p-6', arabic: 'قصب السكر', scientific: 'Saccharum sp.', phonetic: 'Sac-cha-rum / سا-كا-رَم' },
-                    { id: 'p-7', arabic: 'الزمير', scientific: 'Avena sp.', phonetic: 'A-ve-na / أ-في-نا' },
-                    { id: 'p-8', arabic: 'أبو ركبة', scientific: 'Echinochloa colona', phonetic: 'E-chi-no-chlo-a co-lo-na / إ-كي-نو-كلو-آ كو-لو-نا' },
-                    { id: 'p-9', arabic: 'الحجنة (البوص)', scientific: 'Phragmites communis', phonetic: 'Phrag-mi-tes com-mu-nis / فراغ-ماي-تيس كو-ميو-نيس' },
-                    { id: 'p-10', arabic: 'الحلفا', scientific: 'Imperata cylindrica', phonetic: 'Im-pe-ra-ta cy-lin-dri-ca / إم-بي-را-تا سي-لين-دري-كا' },
-                    { id: 'p-11', arabic: 'الدنيبة', scientific: 'Echinochloa crus-galli', phonetic: 'E-chi-no-chlo-a crus-gal-li / إ-كي-نو-كلو-آ كروس-جا-لي' },
-                    { id: 'p-12', arabic: 'الصامة', scientific: 'Lolium multiflorum', phonetic: 'Lo-li-um mul-ti-flo-rum / لو-لي-أَم مَل-تي-فلو-رَم' },
-                    { id: 'p-13', arabic: 'النجيل', scientific: 'Cynodon dactylon', phonetic: 'Cy-no-don dac-ty-lon / سي-نو-دون داك-تي-لون' },
-                    { id: 'p-14', arabic: 'النسيلة', scientific: 'Echinochloa stagnina', phonetic: 'E-chi-no-chlo-a stag-ni-na / إ-كي-نو-كلو-آ ستاج-ني-نا' },
-                    { id: 'p-15', arabic: 'ديل القط', scientific: 'Polypogon monspeliensis', phonetic: 'Po-ly-po-gon mon-spe-li-en-sis / بو-لي-بو-جون مون-سبي-لي-إن-سيس' }
+                    { id: 'p-1', arabic: 'القمح', english: 'Wheat', scientific: 'Triticum sp.', phonetic: 'Tri-ti-cum / تْري-تي-كَم' },
+                    { id: 'p-2', arabic: 'الشعير', english: 'Barley', scientific: 'Hordeum sp.', phonetic: 'Hor-de-um / هور-دي-أَم' },
+                    { id: 'p-3', arabic: 'الأرز', english: 'Rice', scientific: 'Oryza sativa', phonetic: 'O-ry-za sa-ti-va / أو-راي-زا سا-تي-فا' },
+                    { id: 'p-4', arabic: 'الذرة الشامية', english: 'Corn', scientific: 'Zea mays', phonetic: 'Ze-a mays / زي-آ مايز' },
+                    { id: 'p-5', arabic: 'الذرة الرفيعة', english: 'Sorghum', scientific: 'Sorghum vulgare', phonetic: 'Sor-ghum vul-ga-re / سور-غَم فُل-جا-ري' },
+                    { id: 'p-6', arabic: 'قصب السكر', english: 'Sugar cane', scientific: 'Saccharum sp.', phonetic: 'Sac-cha-rum / سا-كا-رَم' },
+                    { id: 'p-7', arabic: 'الزمير', english: 'Wild oat', scientific: 'Avena sp.', phonetic: 'A-ve-na / أ-في-نا' },
+                    { id: 'p-8', arabic: 'أبو ركبة', english: 'Jungle rice', scientific: 'Echinochloa colona', phonetic: 'E-chi-no-chlo-a co-lo-na / إ-كي-نو-كلو-آ كو-لو-نا' },
+                    { id: 'p-9', arabic: 'الحجنة (البوص)', english: 'Common reed', scientific: 'Phragmites communis', phonetic: 'Phrag-mi-tes com-mu-nis / فراغ-ماي-تيس كو-ميو-نيس' },
+                    { id: 'p-10', arabic: 'الحلفا', english: 'Cogon grass', scientific: 'Imperata cylindrica', phonetic: 'Im-pe-ra-ta cy-lin-dri-ca / إم-بي-را-تا سي-لين-دري-كا' },
+                    { id: 'p-11', arabic: 'الدنيبة', english: 'Barnyard grass', scientific: 'Echinochloa crus-galli', phonetic: 'E-chi-no-chlo-a crus-gal-li / إ-كي-نو-كلو-آ كروس-جا-لي' },
+                    { id: 'p-12', arabic: 'الصامة', english: 'Italian ryegrass', scientific: 'Lolium multiflorum', phonetic: 'Lo-li-um mul-ti-flo-rum / لو-لي-أَم مَل-تي-فلو-رَم' },
+                    { id: 'p-13', arabic: 'النجيل', english: 'Bermuda grass', scientific: 'Cynodon dactylon', phonetic: 'Cy-no-don dac-ty-lon / سي-نو-دون داك-تي-لون' },
+                    { id: 'p-14', arabic: 'النسيلة', english: 'Hippo grass', scientific: 'Echinochloa stagnina', phonetic: 'E-chi-no-chlo-a stag-ni-na / إ-كي-نو-كلو-آ ستاج-ني-نا' },
+                    { id: 'p-15', arabic: 'ديل القط', english: 'Annual beard-grass', scientific: 'Polypogon monspeliensis', phonetic: 'Po-ly-po-gon mon-spe-li-en-sis / بو-لي-بو-جون مون-سبي-لي-إن-سيس' }
                 ]
             },
             {
@@ -267,7 +215,7 @@
                 scientificFamily: 'Orobanchaceae',
                 phoneticFamily: 'O-ro-ban-cha-ce-ae / أو-رو-بان-كا-سي-إي',
                 plants: [
-                    { id: 'p-16', arabic: 'هالوك الفول', scientific: 'Orobanche crenata', phonetic: 'O-ro-ban-che cre-na-ta / أو-رو-بان-كي كري-نا-تا' }
+                    { id: 'p-16', arabic: 'هالوك الفول', english: 'Bean broomrape', scientific: 'Orobanche crenata', phonetic: 'O-ro-ban-che cre-na-ta / أو-رو-بان-كي كري-نا-تا' }
                 ]
             },
             {
@@ -276,8 +224,8 @@
                 scientificFamily: 'Solanaceae',
                 phoneticFamily: 'So-la-na-ce-ae / سو-لا-نا-سي-إي',
                 plants: [
-                    { id: 'p-17', arabic: 'الداتورا', scientific: 'Datura stramonium', phonetic: 'Da-tu-ra stra-mo-ni-um / دا-تو-را سترا-مو-ني-أَم' },
-                    { id: 'p-18', arabic: 'عنب الديب', scientific: 'Solanum nigrum', phonetic: 'So-la-num ni-grum / سو-لا-نَم ناي-جرَم' }
+                    { id: 'p-17', arabic: 'الداتورا', english: 'Jimsonweed', scientific: 'Datura stramonium', phonetic: 'Da-tu-ra stra-mo-ni-um / دا-تو-را سترا-مو-ني-أَم' },
+                    { id: 'p-18', arabic: 'عنب الديب', english: 'Black nightshade', scientific: 'Solanum nigrum', phonetic: 'So-la-num ni-grum / سو-لا-نَم ناي-جرَم' }
                 ]
             },
             {
@@ -286,10 +234,10 @@
                 scientificFamily: 'Cyperaceae',
                 phoneticFamily: 'Cy-pe-ra-ce-ae / سي-بي-را-سي-إي',
                 plants: [
-                    { id: 'p-19', arabic: 'السعد الطويل', scientific: 'Cyperus longus', phonetic: 'Cy-pe-rus lon-gus / سي-بي-رَس لون-جَس' },
-                    { id: 'p-20', arabic: 'السعد القصير', scientific: 'Cyperus rotundus', phonetic: 'Cy-pe-rus ro-tun-dus / سي-بي-رَس رو-تَن-دَس' },
-                    { id: 'p-21', arabic: 'السمار الحلو', scientific: 'Cyperus dives', phonetic: 'Cy-pe-rus di-ves / سي-بي-رَس داي-فيس' },
-                    { id: 'p-22', arabic: 'العجيرة', scientific: 'Cyperus difformis', phonetic: 'Cy-pe-rus dif-for-mis / سي-بي-رَس دي-فور-ميس' }
+                    { id: 'p-19', arabic: 'السعد الطويل', english: 'Sweet galingale', scientific: 'Cyperus longus', phonetic: 'Cy-pe-rus lon-gus / سي-بي-رَس لون-جَس' },
+                    { id: 'p-20', arabic: 'السعد القصير', english: 'Purple nutsedge', scientific: 'Cyperus rotundus', phonetic: 'Cy-pe-rus ro-tun-dus / سي-بي-رَس رو-تَن-دَس' },
+                    { id: 'p-21', arabic: 'السمار الحلو', english: 'Giant sedge', scientific: 'Cyperus dives', phonetic: 'Cy-pe-rus di-ves / سي-بي-رَس داي-فيس' },
+                    { id: 'p-22', arabic: 'العجيرة', english: 'Smallflower umbrella sedge', scientific: 'Cyperus difformis', phonetic: 'Cy-pe-rus dif-for-mis / سي-بي-رَس دي-فور-ميس' }
                 ]
             },
             {
@@ -298,7 +246,7 @@
                 scientificFamily: 'Urticaceae',
                 phoneticFamily: 'Ur-ti-ca-ce-ae / أُر-تي-كا-سي-إي',
                 plants: [
-                    { id: 'p-23', arabic: 'الحريق', scientific: 'Urtica urens', phonetic: 'Ur-ti-ca u-rens / أُر-تي-كا يو-رينس' }
+                    { id: 'p-23', arabic: 'الحريق', english: 'Small nettle', scientific: 'Urtica urens', phonetic: 'Ur-ti-ca u-rens / أُر-تي-كا يو-رينس' }
                 ]
             },
             {
@@ -307,8 +255,8 @@
                 scientificFamily: 'Polygonaceae',
                 phoneticFamily: 'Po-ly-go-na-ce-ae / بو-لي-جو-نا-سي-إي',
                 plants: [
-                    { id: 'p-24', arabic: 'الحميض', scientific: 'Rumex dentatus', phonetic: 'Ru-mex den-ta-tus / رو-ميكس دين-تا-تَس' },
-                    { id: 'p-25', arabic: 'ضرس العجوز', scientific: 'Emex spinosa', phonetic: 'E-mex spi-no-sa / إي-ميكس سباي-نو-سا' }
+                    { id: 'p-24', arabic: 'الحميض', english: 'Toothed dock', scientific: 'Rumex dentatus', phonetic: 'Ru-mex den-ta-tus / رو-ميكس دين-تا-تَس' },
+                    { id: 'p-25', arabic: 'ضرس العجوز', english: 'Spiny emex', scientific: 'Emex spinosa', phonetic: 'E-mex spi-no-sa / إي-ميكس سباي-نو-سا' }
                 ]
             },
             {
@@ -317,12 +265,12 @@
                 scientificFamily: 'Malvaceae',
                 phoneticFamily: 'Mal-va-ce-ae / مال-فا-سي-إي',
                 plants: [
-                    { id: 'p-26', arabic: 'القطن', scientific: 'Gossypium sp.', phonetic: 'Gos-sy-pi-um / جو-سي-بي-أَم' },
-                    { id: 'p-27', arabic: 'التيل', scientific: 'Hibiscus cannabinus', phonetic: 'Hi-bis-cus can-na-bi-nus / هاي-بيس-كَس كا-نا-باي-نَس' },
-                    { id: 'p-28', arabic: 'التيل الشيطاني', scientific: 'Hibiscus trionum', phonetic: 'Hi-bis-cus tri-o-num / هاي-بيس-كَس تراي-أو-نَم' },
-                    { id: 'p-29', arabic: 'ملوخية إبليس', scientific: 'Sida alba', phonetic: 'Si-da al-ba / ساي-دا أل-با' },
-                    { id: 'p-30', arabic: 'الخبيزة', scientific: 'Malva parviflora', phonetic: 'Mal-va par-vi-flo-ra / مال-فا بار-في-فلو-را' },
-                    { id: 'p-31', arabic: 'القطن الهندي', scientific: 'Gossypium sp.', phonetic: 'Gos-sy-pi-um / جو-سي-بي-أَم' }
+                    { id: 'p-26', arabic: 'القطن', english: 'Cotton', scientific: 'Gossypium sp.', phonetic: 'Gos-sy-pi-um / جو-سي-بي-أَم' },
+                    { id: 'p-27', arabic: 'التيل', english: 'Kenaf', scientific: 'Hibiscus cannabinus', phonetic: 'Hi-bis-cus can-na-bi-nus / هاي-بيس-كَس كا-نا-باي-نَس' },
+                    { id: 'p-28', arabic: 'التيل الشيطاني', english: 'Flower-of-an-hour', scientific: 'Hibiscus trionum', phonetic: 'Hi-bis-cus tri-o-num / هاي-بيس-كَس تراي-أو-نَم' },
+                    { id: 'p-29', arabic: 'ملوخية إبليس', english: 'Prickly sida', scientific: 'Sida alba', phonetic: 'Si-da al-ba / ساي-دا أل-با' },
+                    { id: 'p-30', arabic: 'الخبيزة', english: 'Cheeseweed mallow', scientific: 'Malva parviflora', phonetic: 'Mal-va par-vi-flo-ra / مال-فا بار-في-فلو-را' },
+                    { id: 'p-31', arabic: 'القطن الهندي', english: 'Tree cotton', scientific: 'Gossypium sp.', phonetic: 'Gos-sy-pi-um / جو-سي-بي-أَم' }
                 ]
             },
             {
@@ -331,7 +279,7 @@
                 scientificFamily: 'Apiaceae (Umbelliferae)',
                 phoneticFamily: 'Um-bel-li-fe-rae / أَم-بي-لي-في-ري',
                 plants: [
-                    { id: 'p-32', arabic: 'الخلة', scientific: 'Ammi majus', phonetic: 'Am-mi ma-jus / آ-مي ما-جَس' }
+                    { id: 'p-32', arabic: 'الخلة', english: 'Bishop\'s weed', scientific: 'Ammi majus', phonetic: 'Am-mi ma-jus / آ-مي ما-جَس' }
                 ]
             },
             {
@@ -340,7 +288,7 @@
                 scientificFamily: 'Primulaceae',
                 phoneticFamily: 'Pri-mu-la-ce-ae / بري-ميو-لا-سي-إي',
                 plants: [
-                    { id: 'p-33', arabic: 'الزغلنت', scientific: 'Anagallis arvensis', phonetic: 'A-na-gal-lis ar-ven-sis / آ-نا-جا-ليس أر-فين-سيس' }
+                    { id: 'p-33', arabic: 'الزغلنت', english: 'Scarlet pimpernel', scientific: 'Anagallis arvensis', phonetic: 'A-na-gal-lis ar-ven-sis / آ-نا-جا-ليس أر-فين-سيس' }
                 ]
             },
             {
@@ -349,7 +297,7 @@
                 scientificFamily: 'Portulacaceae',
                 phoneticFamily: 'Por-tu-la-ca-ce-ae / بور-تيو-لا-كا-سي-إي',
                 plants: [
-                    { id: 'p-34', arabic: 'الرجلة', scientific: 'Portulaca oleracea', phonetic: 'Por-tu-la-ca o-le-ra-ce-a / بور-تيو-لا-كا أو-لي-را-سي-آ' }
+                    { id: 'p-34', arabic: 'الرجلة', english: 'Common purslane', scientific: 'Portulaca oleracea', phonetic: 'Por-tu-la-ca o-le-ra-ce-a / بور-تيو-لا-كا أو-لي-را-سي-آ' }
                 ]
             },
             {
@@ -358,10 +306,10 @@
                 scientificFamily: 'Chenopodiaceae',
                 phoneticFamily: 'Che-no-po-di-a-ce-ae / كي-نو-بو-دي-آ-سي-إي',
                 plants: [
-                    { id: 'p-35', arabic: 'بنجر السكر', scientific: 'Beta vulgaris', phonetic: 'Be-ta vul-ga-ris / بي-تا فُل-جا-ريس' },
-                    { id: 'p-36', arabic: 'الخريزة', scientific: 'Salicornia sp.', phonetic: 'Sa-li-cor-ni-a / سا-لي-كور-ني-آ' },
-                    { id: 'p-37', arabic: 'الزربيح', scientific: 'Chenopodium murale', phonetic: 'Che-no-po-di-um mu-ra-le / كي-نو-بو-دي-أَم ميو-را-لي' },
-                    { id: 'p-38', arabic: 'السلق', scientific: 'Beta vulgaris', phonetic: 'Be-ta vul-ga-ris / بي-تا فُل-جا-ريس' }
+                    { id: 'p-35', arabic: 'بنجر السكر', english: 'Sugar beet', scientific: 'Beta vulgaris', phonetic: 'Be-ta vul-ga-ris / بي-تا فُل-جا-ريس' },
+                    { id: 'p-36', arabic: 'الخريزة', english: 'Glasswort', scientific: 'Salicornia sp.', phonetic: 'Sa-li-cor-ni-a / سا-لي-كور-ني-آ' },
+                    { id: 'p-37', arabic: 'الزربيح', english: 'Nettle-leaved goosefoot', scientific: 'Chenopodium murale', phonetic: 'Che-no-po-di-um mu-ra-le / كي-نو-بو-دي-أَم ميو-را-لي' },
+                    { id: 'p-38', arabic: 'السلق', english: 'Swiss chard', scientific: 'Beta vulgaris', phonetic: 'Be-ta vul-ga-ris / بي-تا فُل-جا-ريس' }
                 ]
             },
             {
@@ -370,7 +318,7 @@
                 scientificFamily: 'Tiliaceae',
                 phoneticFamily: 'Ti-li-a-ce-ae / تي-لي-آ-سي-إي',
                 plants: [
-                    { id: 'p-39', arabic: 'الملوخية الشيطاني', scientific: 'Corchorus olitorius', phonetic: 'Cor-cho-rus o-li-to-ri-us / كور-كو-رَس أو-لي-تو-ري-أَس' }
+                    { id: 'p-39', arabic: 'الملوخية الشيطاني', english: 'Jew\'s mallow', scientific: 'Corchorus olitorius', phonetic: 'Cor-cho-rus o-li-to-ri-us / كور-كو-رَس أو-لي-تو-ري-أَس' }
                 ]
             },
             {
@@ -379,9 +327,9 @@
                 scientificFamily: 'Euphorbiaceae',
                 phoneticFamily: 'Eu-phor-bi-a-ce-ae / يو-فور-بي-آ-سي-إي',
                 plants: [
-                    { id: 'p-40', arabic: 'الخروع', scientific: 'Ricinus communis', phonetic: 'Ri-ci-nus com-mu-nis / ري-سي-نَس كو-ميو-نيس' },
-                    { id: 'p-41', arabic: 'أم اللبن', scientific: 'Euphorbia peplus', phonetic: 'Eu-phor-bi-a pep-lus / يو-فور-بي-آ بيب-لَس' },
-                    { id: 'p-42', arabic: 'لبن الحمار', scientific: 'Euphorbia prunifolia', phonetic: 'Eu-phor-bi-a pru-ni-fo-li-a / يو-فور-بي-آ برو-ني-فو-لي-آ' }
+                    { id: 'p-40', arabic: 'الخروع', english: 'Castor bean', scientific: 'Ricinus communis', phonetic: 'Ri-ci-nus com-mu-nis / ري-سي-نَس كو-ميو-نيس' },
+                    { id: 'p-41', arabic: 'أم اللبن', english: 'Petty spurge', scientific: 'Euphorbia peplus', phonetic: 'Eu-phor-bi-a pep-lus / يو-فور-بي-آ بيب-لَس' },
+                    { id: 'p-42', arabic: 'لبن الحمار', english: 'Painted spurge', scientific: 'Euphorbia prunifolia', phonetic: 'Eu-phor-bi-a pru-ni-fo-li-a / يو-فور-بي-آ برو-ني-فو-لي-آ' }
                 ]
             },
             {
@@ -390,10 +338,10 @@
                 scientificFamily: 'Brassicaceae (Cruciferae)',
                 phoneticFamily: 'Bras-si-ca-ce-ae / برا-سي-كا-سي-إي',
                 plants: [
-                    { id: 'p-43', arabic: 'الحارة (حب الرشاد)', scientific: 'Lepidium sativum', phonetic: 'Le-pi-di-um sa-ti-vum / لي-بي-دي-أَم سا-تي-فَم' },
-                    { id: 'p-44', arabic: 'الكبر (الخردل البري)', scientific: 'Sinapis arvensis', phonetic: 'Si-na-pis ar-ven-sis / سي-نا-بيس أر-فين-سيس' },
-                    { id: 'p-45', arabic: 'فجل الجمل', scientific: 'Sisymbrium irio', phonetic: 'Si-sym-bri-um i-ri-o / سي-سيم-بري-أَم إي-ري-أو' },
-                    { id: 'p-46', arabic: 'كيس الراعي', scientific: 'Capsella bursa-pastoris', phonetic: 'Cap-sel-la bur-sa-pas-to-ris / كاب-سي-لا بُر-سا-باس-تو-ريس' }
+                    { id: 'p-43', arabic: 'الحارة (حب الرشاد)', english: 'Garden cress', scientific: 'Lepidium sativum', phonetic: 'Le-pi-di-um sa-ti-vum / لي-بي-دي-أَم سا-تي-فَم' },
+                    { id: 'p-44', arabic: 'الكبر (الخردل البري)', english: 'Wild mustard', scientific: 'Sinapis arvensis', phonetic: 'Si-na-pis ar-ven-sis / سي-نا-بيس أر-فين-سيس' },
+                    { id: 'p-45', arabic: 'فجل الجمل', english: 'London rocket', scientific: 'Sisymbrium irio', phonetic: 'Si-sym-bri-um i-ri-o / سي-سيم-بري-أَم إي-ري-أو' },
+                    { id: 'p-46', arabic: 'كيس الراعي', english: 'Shepherd\'s purse', scientific: 'Capsella bursa-pastoris', phonetic: 'Cap-sel-la bur-sa-pas-to-ris / كاب-سي-لا بُر-سا-باس-تو-ريس' }
                 ]
             },
             {
@@ -402,8 +350,8 @@
                 scientificFamily: 'Convolvulaceae',
                 phoneticFamily: 'Con-vol-vu-la-ce-ae / كون-فول-فيو-لا-سي-إي',
                 plants: [
-                    { id: 'p-47', arabic: 'العليق', scientific: 'Convolvulus arvensis', phonetic: 'Con-vol-vu-lus ar-ven-sis / كون-فول-فيو-لَس أر-فين-سيس' },
-                    { id: 'p-48', arabic: 'حامول البرسيم', scientific: 'Cuscuta planiflora', phonetic: 'Cus-cu-ta pla-ni-flo-ra / كَس-كيو-تا بلا-ني-فلو-را' }
+                    { id: 'p-47', arabic: 'العليق', english: 'Field bindweed', scientific: 'Convolvulus arvensis', phonetic: 'Con-vol-vu-lus ar-ven-sis / كون-فول-فيو-لَس أر-فين-سيس' },
+                    { id: 'p-48', arabic: 'حامول البرسيم', english: 'Clover dodder', scientific: 'Cuscuta planiflora', phonetic: 'Cus-cu-ta pla-ni-flo-ra / كَس-كيو-تا بلا-ني-فلو-را' }
                 ]
             },
             {
@@ -412,12 +360,12 @@
                 scientificFamily: 'Asteraceae (Compositae)',
                 phoneticFamily: 'Com-po-si-tae / كوم-بو-زي-تي',
                 plants: [
-                    { id: 'p-49', arabic: 'الجعضيض', scientific: 'Sonchus oleraceus', phonetic: 'Son-chus o-le-ra-ce-us / سون-كَس أو-لي-را-سي-أَس' },
-                    { id: 'p-50', arabic: 'السريس', scientific: 'Cichorium pumilum', phonetic: 'Ci-cho-ri-um pu-mi-lum / سي-كو-ري-أَم بيو-مي-لَم' },
-                    { id: 'p-51', arabic: 'الشبيط', scientific: 'Xanthium spinosum', phonetic: 'Xan-thi-um spi-no-sum / زان-ثي-أَم سباي-نو-سَم' },
-                    { id: 'p-52', arabic: 'القرطم', scientific: 'Carthamus tinctorius', phonetic: 'Car-tha-mus tinc-to-ri-us / كار-ثا-مَس تينك-تو-ري-أَس' },
-                    { id: 'p-53', arabic: 'عباد الشمس', scientific: 'Helianthus annuus', phonetic: 'He-li-an-thus an-nu-us / هي-لي-أن-ثَس آ-نيو-أَس' },
-                    { id: 'p-54', arabic: 'البرنوف', scientific: 'Conyza dioscoridis', phonetic: 'Co-ny-za di-os-co-ri-dis / كو-ناي-زا داي-أوس-كو-ري-ديس' }
+                    { id: 'p-49', arabic: 'الجعضيض', english: 'Common sowthistle', scientific: 'Sonchus oleraceus', phonetic: 'Son-chus o-le-ra-ce-us / سون-كَس أو-لي-را-سي-أَس' },
+                    { id: 'p-50', arabic: 'السريس', english: 'Dwarf chicory', scientific: 'Cichorium pumilum', phonetic: 'Ci-cho-ri-um pu-mi-lum / سي-كو-ري-أَم بيو-مي-لَم' },
+                    { id: 'p-51', arabic: 'الشبيط', english: 'Spiny cocklebur', scientific: 'Xanthium spinosum', phonetic: 'Xan-thi-um spi-no-sum / زان-ثي-أَم سباي-نو-سَم' },
+                    { id: 'p-52', arabic: 'القرطم', english: 'Safflower', scientific: 'Carthamus tinctorius', phonetic: 'Car-tha-mus tinc-to-ri-us / كار-ثا-مَس تينك-تو-ري-أَس' },
+                    { id: 'p-53', arabic: 'عباد الشمس', english: 'Sunflower', scientific: 'Helianthus annuus', phonetic: 'He-li-an-thus an-nu-us / هي-لي-أن-ثَس آ-نيو-أَس' },
+                    { id: 'p-54', arabic: 'البرنوف', english: 'Ploughman\'s spikenard', scientific: 'Conyza dioscoridis', phonetic: 'Co-ny-za di-os-co-ri-dis / كو-ناي-زا داي-أوس-كو-ري-ديس' }
                 ]
             },
             {
@@ -426,17 +374,17 @@
                 scientificFamily: 'Amaranthaceae',
                 phoneticFamily: 'A-ma-ran-tha-ce-ae / آ-ما-ران-ثا-سي-إي',
                 plants: [
-                    { id: 'p-55', arabic: 'عرف الديك', scientific: 'Amaranthus caudatus', phonetic: 'A-ma-ran-thus cau-da-tus / آ-ما-ران-ثَس كاو-دا-تَس' }
+                    { id: 'p-55', arabic: 'عرف الديك', english: 'Love-lies-bleeding', scientific: 'Amaranthus caudatus', phonetic: 'A-ma-ran-thus cau-da-tus / آ-ما-ران-ثَس كاو-دا-تَس' }
                 ]
             },
             {
                 id: 'fam-18',
-                arabicFamily: 'عائلة لسان الحمل',
+                arabicFamily: 'العائلة الحملية',
                 scientificFamily: 'Plantaginaceae',
                 phoneticFamily: 'Plan-ta-gi-na-ce-ae / بلان-تا-جي-نا-سي-إي',
                 plants: [
-                    { id: 'p-56', arabic: 'لسان الحمل العريض', scientific: 'Plantago major', phonetic: 'Plan-ta-go ma-jor / بلان-تا-جو ما-جور' },
-                    { id: 'p-57', arabic: 'لسان الحمل الطويل', scientific: 'Plantago lanceolata', phonetic: 'Plan-ta-go lan-ce-o-la-ta / بلان-تا-جو لان-سي-أو-لا-تا' }
+                    { id: 'p-56', arabic: 'لسان الحمل الكبير', english: 'Broadleaf plantain', scientific: 'Plantago major', phonetic: 'Plan-ta-go ma-jor / بلان-تا-جو ما-جور' },
+                    { id: 'p-57', arabic: 'لسان الحمل الصغير', english: 'Narrowleaf plantain', scientific: 'Plantago lanceolata', phonetic: 'Plan-ta-go lan-ce-o-la-ta / بلان-تا-جو لان-سي-أو-لا-تا' }
                 ]
             },
             {
@@ -445,18 +393,21 @@
                 scientificFamily: 'Fabaceae (Leguminosae)',
                 phoneticFamily: 'Fa-ba-ce-ae / فا-با-سي-إي',
                 plants: [
-                    { id: 'p-58', arabic: 'البرسيم المصري', scientific: 'Trifolium alexandrinum', phonetic: 'Tri-fo-li-um a-lex-an-dri-num / تراي-فو-لي-أَم آ-ليكس-آن-دراي-نَم' },
-                    { id: 'p-59', arabic: 'الفول البلدي', scientific: 'Vicia faba', phonetic: 'Vi-ci-a fa-ba / في-سي-آ فا-با' },
-                    { id: 'p-60', arabic: 'الحمص', scientific: 'Cicer arietinum', phonetic: 'Ci-cer a-ri-e-ti-num / سي-سير آ-ري-إ-تي-نَم' },
-                    { id: 'p-61', arabic: 'البرسيم الحجازي', scientific: 'Medicago sativa', phonetic: 'Me-di-ca-go sa-ti-va / مي-دي-كا-جو سا-تي-فا' },
-                    { id: 'p-62', arabic: 'الحندقوق (النفل المر)', scientific: 'Melilotus indicus', phonetic: 'Me-li-lo-tus in-di-cus / مي-لي-لو-تَس إن-دي-كَس' },
-                    { id: 'p-63', arabic: 'الدحريج', scientific: 'Vicia monantha', phonetic: 'Vi-ci-a mo-nan-tha / في-سي-آ مو-نان-ثا' },
-                    { id: 'p-64', arabic: 'النفل', scientific: 'Medicago hispida', phonetic: 'Me-di-ca-go his-pi-da / مي-دي-كا-جو هيس-بي-دا' },
-                    { id: 'p-65', arabic: 'فول الصويا', scientific: 'Glycine max', phonetic: 'Gly-ci-ne max / جلاي-سي-ني ماكس' },
-                    { id: 'p-66', arabic: 'الفول السوداني', scientific: 'Arachis hypogaea', phonetic: 'A-ra-chis hy-po-gae-a / آ-را-كيس هاي-بو-جي-آ' },
-                    { id: 'p-67', arabic: 'اللبلاب', scientific: 'Dolichos lablab', phonetic: 'Do-li-chos lab-lab / دو-لي-كوس لاب-لاب' },
-                    { id: 'p-68', arabic: 'لوبيا العلف', scientific: 'Vigna sinensis', phonetic: 'Vig-na si-nen-sis / فيج-نا سي-نين-سيس' },
-                    { id: 'p-69', arabic: 'البرسيم الفارسي', scientific: 'Trifolium resupinatum', phonetic: 'Tri-fo-li-um re-su-pi-na-tum / تراي-فو-لي-أَم ري-سو-بي-نا-تَم' }
+                    { id: 'p-58', arabic: 'البرسيم المصري', english: 'Egyptian clover or Berseem', scientific: 'Trifolium alexandrinum', phonetic: 'Tri-fo-li-um a-lex-an-dri-num / تراي-فو-لي-أَم آ-ليكس-آن-دراي-نَم' },
+                    { id: 'p-59', arabic: 'الفول البلدي', english: 'Horse Bean - Broad Bean', scientific: 'Vicia faba', phonetic: 'Vi-ci-a fa-ba / في-سي-آ فا-با' },
+                    { id: 'p-60', arabic: 'الحمص', english: 'Chick Pea', scientific: 'Cicer arietinum', phonetic: 'Ci-cer a-ri-e-ti-num / سي-سير آ-ري-إ-تي-نَم' },
+                    { id: 'p-61', arabic: 'البرسيم الحجازي', english: 'Alfalfa (Lucerne)', scientific: 'Medicago sativa', phonetic: 'Me-di-ca-go sa-ti-va / مي-دي-كا-جو سا-تي-فا' },
+                    { id: 'p-62', arabic: 'الحندقوق (النفل المر)', english: 'Indian sweetclover', scientific: 'Melilotus indicus', phonetic: 'Me-li-lo-tus in-di-cus / مي-لي-لو-تَس إن-دي-كَس' },
+                    { id: 'p-63', arabic: 'الدحريج', english: 'One-flower vetch', scientific: 'Vicia monantha', phonetic: 'Vi-ci-a mo-nan-tha / في-سي-آ مو-نان-ثا' },
+                    { id: 'p-64', arabic: 'النفل', english: 'Burclover', scientific: 'Medicago hispida', phonetic: 'Me-di-ca-go his-pi-da / مي-دي-كا-جو هيس-بي-دا' },
+                    { id: 'p-65', arabic: 'فول الصويا', english: 'Soybean or soya bean', scientific: 'Glycine max', phonetic: 'Gly-ci-ne max / جلاي-سي-ني ماكس' },
+                    { id: 'p-66', arabic: 'الفول السوداني', english: 'Peanut or Groundnut', scientific: 'Arachis hypogaea', phonetic: 'A-ra-chis hy-po-gae-a / آ-را-كيس هاي-بو-جي-آ' },
+                    { id: 'p-67', arabic: 'اللبلاب', english: 'Hyacinth bean', scientific: 'Dolichos lablab', phonetic: 'Do-li-chos lab-lab / دو-لي-كوس لاب-لاب' },
+                    { id: 'p-68', arabic: 'لوبيا العلف', english: 'Cowpea', scientific: 'Vigna sinensis', phonetic: 'Vig-na si-nen-sis / فيج-نا سي-نين-سيس' },
+                    { id: 'p-69', arabic: 'البرسيم الفارسي', english: 'Persian clover', scientific: 'Trifolium resupinatum', phonetic: 'Tri-fo-li-um re-su-pi-na-tum / تراي-فو-لي-أَم ري-سو-بي-نا-تَم' },
+                    { id: 'p-72', arabic: 'الحلبة', english: 'Fenugreek', scientific: 'Trigonella foenum-graecum, L.', noAudio: true },
+                    { id: 'p-73', arabic: 'العدس', english: 'Lentil', scientific: 'Lens culinaris, Moench.', noAudio: true },
+                    { id: 'p-74', arabic: 'الترمس', english: 'Lupins, Termis or Egyptian Lupine', scientific: 'Lupinus termis, Forsk.', noAudio: true }
                 ]
             },
             {
@@ -465,7 +416,7 @@
                 scientificFamily: 'Linaceae',
                 phoneticFamily: 'Li-na-ce-ae / لي-نا-سي-إي',
                 plants: [
-                    { id: 'p-70', arabic: 'الكتان', scientific: 'Linum usitatissimum', phonetic: 'Li-num u-si-ta-tis-si-mum / لي-نَم يو-سي-تا-تيس-سي-مَم' }
+                    { id: 'p-70', arabic: 'الكتان', english: 'Flax', scientific: 'Linum usitatissimum', phonetic: 'Li-num u-si-ta-tis-si-mum / لي-نَم يو-سي-تا-تيس-سي-مَم' }
                 ]
             },
             {
@@ -474,7 +425,7 @@
                 scientificFamily: 'Pedaliaceae',
                 phoneticFamily: 'Pe-da-li-a-ce-ae / بي-دا-لي-آ-سي-إي',
                 plants: [
-                    { id: 'p-71', arabic: 'السمسم', scientific: 'Sesamum indicum', phonetic: 'Se-sa-mum in-di-cum / سي-سا-مَم إن-دي-كَم' }
+                    { id: 'p-71', arabic: 'السمسم', english: 'Sesame', scientific: 'Sesamum indicum', phonetic: 'Se-sa-mum in-di-cum / سي-سا-مَم إن-دي-كَم' }
                 ]
             }
         ];
@@ -578,40 +529,56 @@
         // الصوتيات المدمجة مباشرة داخل الصفحة (تُملأ تلقائياً عند التصدير)
         const EMBEDDED_AUDIO_DATA = {};
 
-        // رابط ملف الصوتيات المضغوط (ZIP) للتحميل التلقائي للطلاب
-        let DEFAULT_REMOTE_ZIP_URL = "";
+        // النباتات الموجودة في ملف عروض مادة إنتاج المحاصيل الحقلية (مفعلة تلقائياً في المفضلة)
+        const DEFAULT_FAVORITE_IDS = [
+            'p-5', 'p-2', 'p-6', 'p-4', 'p-3', 'p-1', 'p-11', 'p-8',
+            'p-72', 'p-73', 'p-74', 'p-60', 'p-66', 'p-50', 'p-49',
+            'p-65', 'p-47', 'p-34', 'p-48', 'p-41', 'p-70', 'p-23',
+            'p-19', 'p-20', 'p-21', 'p-39', 'p-40', 'p-37', 'p-55',
+            'p-38', 'p-58', 'p-16', 'p-53', 'p-33', 'p-59', 'p-71',
+            'p-30', 'p-18'
+        ];
 
-        // استعادة التوقيتات والرابط المحفوظ إن وجدت
+        // استعادة التوقيتات والمفضلة المحفوظة
+        let savedFavoritesList = [...DEFAULT_FAVORITE_IDS];
         try {
             const savedTs = safeStorage.get('botanical-custom-timestamps');
             if (savedTs) {
                 Object.assign(LECTURE_TIMESTAMPS, JSON.parse(savedTs));
             }
-            const savedUrl = safeStorage.get('botanical-remote-zip-url');
-            if (savedUrl && !DEFAULT_REMOTE_ZIP_URL) {
-                DEFAULT_REMOTE_ZIP_URL = savedUrl;
+            const savedFavs = safeStorage.get('botanical-favorites');
+            if (savedFavs) {
+                const parsedFavs = JSON.parse(savedFavs);
+                if (Array.isArray(parsedFavs)) {
+                    savedFavoritesList = Array.from(new Set([...DEFAULT_FAVORITE_IDS, ...parsedFavs]));
+                }
             }
         } catch (e) {}
 
-        // حالة التطبيق
+        // حالة التطبيق (الصوت الافتراضي 100% مع التبديل إلى 300% فقط)
         const state = {
             selectedFamily: 'all',
             searchQuery: '',
             speechRate: 1.0,
+            volumeBoost: 1.0,
+            selectedEnglishVoiceURI: safeStorage.get('botanical-en-voice') || 'auto',
             quizMode: false,
             revealedIds: new Set(),
+            favoriteIds: new Set(savedFavoritesList),
             speakingId: null,
-            autoPlayActive: false,
+            autoPlaying: false,
             autoPlayQueue: [],
             autoPlayIndex: 0,
-            activeHtmlAudio: null,
-            activeSourceNode: null,
+            activeAudio: null,
+            masterAudioBuffer: null,
             audioCtx: null,
-            lectureAudioBuffer: null,
-            lectureAudioReady: false,
+            gainNode: null,
+            compressorNode: null,
             importedZipBlobs: {},
-            preSlicedAvailability: { ready: false, ext: 'wav', prefix: './audio/' },
-            studioSelectedId: 'p-1'
+            importedZipRawBlobs: {},
+            bundledAudioBasePath: null,
+            studioSecretClicks: 0,
+            studioClickTimer: null
         };
 
         // عناصر الواجهة الرئيسية
@@ -620,508 +587,371 @@
         const searchInput = document.getElementById('searchInput');
         const clearSearchBtn = document.getElementById('clearSearchBtn');
         const emptyState = document.getElementById('emptyState');
-        const publicZipBundleInput = document.getElementById('publicZipBundleInput');
-        const publicZipUploadText = document.getElementById('publicZipUploadText');
-        const publicZipUploadLabel = document.getElementById('publicZipUploadLabel');
-        const autoFetchAudioBtn = document.getElementById('autoFetchAudioBtn');
-        const autoFetchAudioText = document.getElementById('autoFetchAudioText');
-        const publicDownloadOfflineBtn = document.getElementById('publicDownloadOfflineBtn');
-        const speedToggleBtn = document.getElementById('speedToggleBtn');
-        const quizToggleBtn = document.getElementById('quizToggleBtn');
-        const themeToggleBtn = document.getElementById('themeToggleBtn');
-        const autoPlayBtn = document.getElementById('autoPlayBtn');
-        const autoPlayIcon = document.getElementById('autoPlayIcon');
-        const autoPlayText = document.getElementById('autoPlayText');
         const toastContainer = document.getElementById('toastContainer');
 
-        // عناصر الاستوديو
-        const secretStudioTrigger = document.getElementById('secretStudioTrigger');
-        const devStudioModal = document.getElementById('devStudioModal');
-        const closeDevStudioBtn = document.getElementById('closeDevStudioBtn');
-        const studioAudioStatus = document.getElementById('studioAudioStatus');
-        const studioZipBundleInput = document.getElementById('studioZipBundleInput');
-        const studioMasterFileInput = document.getElementById('studioMasterFileInput');
-        const studioJsonFileInput = document.getElementById('studioJsonFileInput');
-        const exportWebBundleBtn = document.getElementById('exportWebBundleBtn');
-        const exportSingleHtmlBtn = document.getElementById('exportSingleHtmlBtn');
-        const copySingleHtmlBtn = document.getElementById('copySingleHtmlBtn');
-        const remoteZipUrlInput = document.getElementById('remoteZipUrlInput');
-        const saveRemoteUrlBtn = document.getElementById('saveRemoteUrlBtn');
-        const studioClipSelect = document.getElementById('studioClipSelect');
-        const studioStartInput = document.getElementById('studioStartInput');
-        const studioEndInput = document.getElementById('studioEndInput');
-        const wfWindowStart = document.getElementById('wfWindowStart');
-        const wfWindowEnd = document.getElementById('wfWindowEnd');
-        const waveformCanvas = document.getElementById('waveformCanvas');
-        const studioPrevBtn = document.getElementById('studioPrevBtn');
-        const studioPlayClipBtn = document.getElementById('studioPlayClipBtn');
-        const studioNextBtn = document.getElementById('studioNextBtn');
-        const copyTimestampsJsonBtn = document.getElementById('copyTimestampsJsonBtn');
-
-        // بناء القائمة المسطحة لجميع العائلات والنباتات
-        const ALL_ITEMS = [];
-        BOTANICAL_DATA.forEach(fam => {
-            ALL_ITEMS.push({ id: fam.id, arabic: fam.arabicFamily, scientific: fam.scientificFamily });
-            fam.plants.forEach(p => {
-                ALL_ITEMS.push({ id: p.id, arabic: p.arabic, scientific: p.scientific });
-            });
-        });
-
-        // دوال تنسيق الوقت
-        function formatTime(sec) {
-            const safeSec = Math.max(0, Number(sec) || 0);
-            const mins = Math.floor(safeSec / 60);
-            const rem = (safeSec % 60).toFixed(2).padStart(5, '0');
-            return `${String(mins).padStart(2, '0')}:${rem}`;
-        }
-
-        function parseTime(str) {
-            if (typeof str === 'number') return str;
-            const s = String(str || '').trim();
-            if (s.includes(':')) {
-                const parts = s.split(':');
-                return (parseFloat(parts[0]) || 0) * 60 + (parseFloat(parts[1]) || 0);
-            }
-            return parseFloat(s) || 0;
-        }
-
-        // عرض التنبيهات المنبثقة
-        function showToast(message, type = 'info') {
+        // عرض التنبيهات
+        function showToast(msg) {
             if (!toastContainer) return;
-            const toast = document.createElement('div');
-            const bgClass = type === 'warning'
-                ? 'bg-amber-600 text-white'
-                : 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700';
-            toast.className = `${bgClass} px-4 py-2.5 rounded-2xl text-xs font-bold shadow-xl transition-all duration-300 opacity-0 translate-y-2`;
-            toast.textContent = message;
-            toastContainer.appendChild(toast);
-            requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
+            const el = document.createElement('div');
+            el.className = 'bg-emerald-900 text-white dark:bg-slate-100 dark:text-slate-900 px-4 py-2.5 rounded-2xl text-xs font-bold shadow-lg transition-all duration-300';
+            el.textContent = msg;
+            toastContainer.appendChild(el);
             setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 2400);
         }
 
-        // تحديث المؤشر البصري للبطاقة قيد التشغيل
-        function setSpeakingVisual(id, isSpeaking) {
-            if (!id) return;
-            const el = document.querySelector(`[data-card-id="${id}"]`);
-            if (isSpeaking) {
-                state.speakingId = id;
-                if (el) {
-                    el.classList.add('ring-2', 'ring-emerald-500');
-                    const waves = el.querySelector('.sound-waves');
-                    if (waves) waves.classList.remove('hidden');
-                }
-            } else {
-                if (state.speakingId === id) state.speakingId = null;
-                if (el) {
-                    el.classList.remove('ring-2', 'ring-emerald-500');
-                    const waves = el.querySelector('.sound-waves');
-                    if (waves) waves.classList.add('hidden');
-                }
+        // البحث عن عنصر (عائلة أو نبات) بواسطة المعرّف
+        function findItemById(id) {
+            for (const fam of BOTANICAL_DATA) {
+                if (fam.id === id) return fam;
+                const plant = fam.plants.find(p => p.id === id);
+                if (plant) return plant;
             }
+            return null;
         }
 
-        // تحديث شكل زر رفع الصوتيات في الواجهة الرئيسية
-        function updatePublicAudioBadge() {
-            const zipCount = Object.keys(state.importedZipBlobs).length;
-            const embCount = Object.keys(EMBEDDED_AUDIO_DATA).length;
-            const hasAudio = zipCount > 0 || embCount > 0 || state.preSlicedAvailability.ready;
-
-            if (DEFAULT_REMOTE_ZIP_URL && !hasAudio && autoFetchAudioBtn) {
-                autoFetchAudioBtn.classList.remove('hidden');
-            } else if (autoFetchAudioBtn) {
-                autoFetchAudioBtn.classList.add('hidden');
-            }
-
-            if (hasAudio) {
-                if (publicZipUploadText) publicZipUploadText.textContent = 'الصوتيات جاهزة ✓';
-                if (publicZipUploadLabel) {
-                    publicZipUploadLabel.classList.remove('bg-sky-50', 'text-sky-700', 'border-sky-200', 'dark:bg-sky-950/60', 'dark:text-sky-300', 'dark:border-sky-800');
-                    publicZipUploadLabel.classList.add('bg-emerald-100', 'text-emerald-800', 'border-emerald-300', 'dark:bg-emerald-950/80', 'dark:text-emerald-300', 'dark:border-emerald-700');
-                }
-                if (publicDownloadOfflineBtn && zipCount > 0 && embCount === 0) {
-                    publicDownloadOfflineBtn.classList.remove('hidden');
-                }
-            }
-        }
-
-        // تحويل روابط Google Drive العادية إلى رابط تنزيل مباشر تلقائياً
-        function normalizeDirectZipUrl(url) {
-            const trimmed = String(url || '').trim();
-            const gdriveMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-            if (gdriveMatch && gdriveMatch[1]) {
-                return `https://drive.google.com/uc?export=download&id=${gdriveMatch[1]}`;
-            }
-            return trimmed;
-        }
-
-        // جلب ملف الصوتيات تلقائياً من الرابط المحدد وتثبيته في المتصفح
-        let isFetchingRemoteZip = false;
-        async function fetchAndInstallRemoteZip(url, silent = false) {
-            if (isFetchingRemoteZip) return false;
-            const directUrl = normalizeDirectZipUrl(url);
-            if (!directUrl) return false;
-
-            isFetchingRemoteZip = true;
-            if (autoFetchAudioBtn) autoFetchAudioBtn.disabled = true;
-            if (autoFetchAudioText) autoFetchAudioText.textContent = '⏳ جاري جلب الصوتيات...';
-            if (!silent) showToast('جاري تحميل حزمة الصوتيات تلقائياً من الرابط...');
-
-            const candidateUrls = [
-                directUrl,
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(directUrl)}`,
-                `https://corsproxy.io/?${encodeURIComponent(directUrl)}`
-            ];
-
-            try {
-                for (const targetUrl of candidateUrls) {
-                    try {
-                        const resp = await fetch(targetUrl);
-                        if (!resp.ok) continue;
-                        const zipBlob = await resp.blob();
-                        if (zipBlob.size < 10000) continue;
-                        await handleZipImport(zipBlob, true);
-                        if (Object.keys(state.importedZipBlobs).length > 0) {
-                            return true;
-                        }
-                    } catch (innerErr) {}
-                }
-
-                if (!silent) {
-                    showToast('تعذر السحب التلقائي من الرابط؛ اضغط "رفع ملف الصوتيات"', 'warning');
-                }
-                return false;
-            } finally {
-                isFetchingRemoteZip = false;
-                if (autoFetchAudioBtn) autoFetchAudioBtn.disabled = false;
-                if (autoFetchAudioText) autoFetchAudioText.textContent = 'تحميل الصوتيات تلقائياً';
-                updatePublicAudioBadge();
-            }
-        }
-
-        // قاعدة بيانات المتصفح (IndexedDB + localStorage) لحفظ الصوتيات بشكل دائم على جهاز المستخدم
-        function openAudioDB() {
-            return new Promise((resolve, reject) => {
-                if (!window.indexedDB) return reject('No IndexedDB');
-                const req = indexedDB.open('BotanicalAudioStoreV2', 1);
-                req.onupgradeneeded = (e) => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains('clips')) {
-                        db.createObjectStore('clips');
-                    }
-                };
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => reject(req.error);
+        // تمييز البطاقة النشطة أثناء النطق
+        function setActiveCard(id) {
+            state.speakingId = id;
+            document.querySelectorAll('[data-speak-id]').forEach(el => {
+                const isMatch = el.getAttribute('data-speak-id') === id;
+                el.classList.toggle('ring-2', isMatch);
+                el.classList.toggle('ring-emerald-500', isMatch);
+                const wave = el.querySelector('.sound-wave');
+                if (wave) wave.classList.toggle('hidden', !isMatch);
             });
         }
 
-        async function saveClipsToIndexedDB(dataUrlMap) {
-            try {
-                const db = await openAudioDB();
-                await new Promise((resolve, reject) => {
-                    const tx = db.transaction('clips', 'readwrite');
-                    const store = tx.objectStore('clips');
-                    store.put(dataUrlMap, 'all_audio_bundle');
-                    tx.oncomplete = resolve;
-                    tx.onerror = reject;
-                });
-            } catch (e) {}
+        // تشغيل مقطع صوتي مع التحكم في مستوى الصوت (100% أو 300%)
+        function playDirectAudioUrl(url, id, onEndedCallback) {
+            if (state.activeAudio) {
+                state.activeAudio.pause();
+                state.activeAudio = null;
+            }
+            const audio = new Audio(url);
+            audio.crossOrigin = 'anonymous';
+            audio.playbackRate = state.speechRate;
+            state.activeAudio = audio;
+            setActiveCard(id);
 
             try {
-                safeStorage.set('botanical-embedded-audio-cache', JSON.stringify(dataUrlMap));
-            } catch (e) {}
-        }
-
-        async function restoreClipsFromIndexedDB() {
-            try {
-                const cachedRaw = safeStorage.get('botanical-embedded-audio-cache');
-                if (cachedRaw) {
-                    const parsed = JSON.parse(cachedRaw);
-                    if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
-                        Object.assign(state.importedZipBlobs, parsed);
-                        updatePublicAudioBadge();
-                        updateDevStudioUI();
-                        renderCatalog();
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    if (!state.audioCtx) {
+                        state.audioCtx = new AudioContextClass();
+                        state.gainNode = state.audioCtx.createGain();
+                        state.compressorNode = state.audioCtx.createDynamicsCompressor();
+                        state.compressorNode.threshold.value = -12;
+                        state.compressorNode.knee.value = 18;
+                        state.compressorNode.ratio.value = 6;
+                        state.compressorNode.attack.value = 0.005;
+                        state.compressorNode.release.value = 0.15;
+                        state.gainNode.connect(state.compressorNode);
+                        state.compressorNode.connect(state.audioCtx.destination);
                     }
+                    if (state.audioCtx.state === 'suspended') {
+                        state.audioCtx.resume();
+                    }
+                    state.gainNode.gain.value = state.volumeBoost;
+                    const source = state.audioCtx.createMediaElementSource(audio);
+                    source.connect(state.gainNode);
                 }
             } catch (e) {}
 
-            try {
-                const db = await openAudioDB();
-                const tx = db.transaction('clips', 'readonly');
-                const store = tx.objectStore('clips');
-                const getReq = store.get('all_audio_bundle');
-                getReq.onsuccess = () => {
-                    const bundle = getReq.result;
-                    if (bundle && typeof bundle === 'object' && Object.keys(bundle).length > 0) {
-                        Object.assign(state.importedZipBlobs, bundle);
-                        updatePublicAudioBadge();
-                        updateDevStudioUI();
-                        renderCatalog();
-                    }
-                };
-            } catch (e) {}
+            audio.onended = () => {
+                setActiveCard(null);
+                if (onEndedCallback) onEndedCallback();
+            };
+            audio.onerror = () => {
+                setActiveCard(null);
+                if (onEndedCallback) onEndedCallback();
+            };
+            audio.play().catch(() => {
+                setActiveCard(null);
+                if (onEndedCallback) onEndedCallback();
+            });
         }
 
-        // إيقاف جميع الأصوات الجارية
-        function stopAllSpeech() {
-            clearTimeout(window.speechSafetyTimer);
-            if (state.activeHtmlAudio) {
-                try {
-                    state.activeHtmlAudio.pause();
-                    state.activeHtmlAudio.currentTime = 0;
-                } catch (e) {}
-                state.activeHtmlAudio = null;
-            }
-            if (state.activeSourceNode) {
-                try { state.activeSourceNode.stop(); } catch (e) {}
-                state.activeSourceNode = null;
-            }
-            if (state.speakingId) {
-                setSpeakingVisual(state.speakingId, false);
-            }
-        }
-
-        // تشغيل مقطع من ملف المحاضرة المحمل في الاستوديو
-        function playLectureSlice(elementId, onCompleteCallback = null) {
-            if (!state.lectureAudioReady || !state.lectureAudioBuffer || !state.audioCtx) return false;
-            const win = LECTURE_TIMESTAMPS[elementId];
-            if (!win || win.length < 2) return false;
-
-            const startSec = Math.max(0, win[0]);
-            const duration = Math.max(0.1, win[1] - startSec);
-
-            try {
-                if (state.audioCtx.state === 'suspended') {
-                    state.audioCtx.resume();
-                }
-                const source = state.audioCtx.createBufferSource();
-                source.buffer = state.lectureAudioBuffer;
-                source.playbackRate.value = state.speechRate;
-                source.connect(state.audioCtx.destination);
-
-                state.activeSourceNode = source;
-                setSpeakingVisual(elementId, true);
-
-                let settled = false;
-                const finish = () => {
-                    if (settled) return;
-                    settled = true;
-                    clearTimeout(window.speechSafetyTimer);
-                    state.activeSourceNode = null;
-                    setSpeakingVisual(elementId, false);
-                    if (onCompleteCallback) onCompleteCallback();
-                };
-
-                source.onended = finish;
-                source.start(0, startSec, duration);
-                window.speechSafetyTimer = setTimeout(finish, (duration / state.speechRate) * 1000 + 300);
-                return true;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        // تشغيل المقطع الصوتي من الصوت المدمج أو مجلد ./audio/ أو المجلد الرئيسي ./ أو الـ ZIP
-        function playBundledSlicedFile(elementId, onCompleteCallback = null) {
-            const embeddedUrl = EMBEDDED_AUDIO_DATA[elementId];
-            const importedUrl = state.importedZipBlobs[elementId];
-            const ext = state.preSlicedAvailability.ext || 'wav';
-            const prefix = state.preSlicedAvailability.prefix || './audio/';
-            const audioUrl = embeddedUrl || importedUrl || `${prefix}${elementId}.${ext}`;
-
-            try {
-                const audio = new Audio(audioUrl);
-                audio.playbackRate = state.speechRate;
-                state.activeHtmlAudio = audio;
-                setSpeakingVisual(elementId, true);
-
-                let settled = false;
-                const finish = () => {
-                    if (settled) return;
-                    settled = true;
-                    clearTimeout(window.speechSafetyTimer);
-                    state.activeHtmlAudio = null;
-                    setSpeakingVisual(elementId, false);
-                    if (onCompleteCallback) onCompleteCallback();
-                };
-
-                audio.onended = finish;
-                audio.onerror = () => {
-                    showToast('يرجى رفع ملف الصوتيات أو التأكد من وجود ملفات الصوت بجانب الصفحة', 'warning');
-                    finish();
-                };
-                audio.play().catch(finish);
-                window.speechSafetyTimer = setTimeout(finish, 6000);
-                return true;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        // الدالة الرئيسية للنطق
-        function speakText(text, elementId = null, onCompleteCallback = null) {
-            stopAllSpeech();
-            if (!elementId) return;
-
-            if (EMBEDDED_AUDIO_DATA[elementId]) {
-                playBundledSlicedFile(elementId, onCompleteCallback);
+        // نطق نص لاتيني عبر متصفح الويب كبديل احتياطي عند عدم توفر ملف صوتي
+        function fallbackSpeechSynthesis(text, id, onEnded) {
+            if (!('speechSynthesis' in window)) {
+                setActiveCard(null);
+                if (onEnded) onEnded();
                 return;
             }
-
-            if (state.lectureAudioReady && state.lectureAudioBuffer && Object.keys(state.importedZipBlobs).length === 0 && !state.preSlicedAvailability.ready) {
-                if (playLectureSlice(elementId, onCompleteCallback)) return;
-            }
-
-            playBundledSlicedFile(elementId, onCompleteCallback);
+            window.speechSynthesis.cancel();
+            const cleanText = String(text || '').replace(/\s*\(.*?\)/g, '').replace(/\bsp\.?\b/gi, 'species').trim();
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            utter.lang = 'it-IT';
+            utter.rate = state.speechRate * 0.92;
+            setActiveCard(id);
+            utter.onend = () => {
+                setActiveCard(null);
+                if (onEnded) onEnded();
+            };
+            utter.onerror = () => {
+                setActiveCard(null);
+                if (onEnded) onEnded();
+            };
+            window.speechSynthesis.speak(utter);
         }
 
-        // نسخ النص إلى الحافظة
-        function copyScientificName(text) {
-            if (!text) return;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(() => {
-                    showToast(`تم نسخ: ${text}`);
-                }).catch(() => {});
+        // نطق الاسم الإنجليزي بالصوت المختار من القائمة
+        function speakEnglishName(englishText, cardId) {
+            if (!englishText) return;
+            if (!('speechSynthesis' in window)) {
+                showToast('المتصفح لا يدعم نطق الإنجليزية');
+                return;
+            }
+            if (state.activeAudio) {
+                state.activeAudio.pause();
+                state.activeAudio = null;
+            }
+            window.speechSynthesis.cancel();
+            const cleanText = String(englishText).replace(/\s*-\s*/g, ', ').trim();
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            utter.lang = 'en-US';
+            utter.rate = state.speechRate * 0.95;
+
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (state.selectedEnglishVoiceURI && state.selectedEnglishVoiceURI !== 'auto') {
+                const chosen = voices.find(v => v.voiceURI === state.selectedEnglishVoiceURI);
+                if (chosen) {
+                    utter.voice = chosen;
+                    utter.lang = chosen.lang || 'en-US';
+                }
+            }
+
+            if (cardId) setActiveCard(cardId);
+            utter.onend = () => setActiveCard(null);
+            utter.onerror = () => setActiveCard(null);
+            window.speechSynthesis.speak(utter);
+        }
+
+        // تعبئة قائمة الأصوات الإنجليزية المتاحة على الجهاز/المتصفح
+        function populateEnglishVoices() {
+            const selectEl = document.getElementById('englishVoiceSelect');
+            if (!selectEl || !('speechSynthesis' in window)) return;
+
+            const voices = window.speechSynthesis.getVoices() || [];
+            const enVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+
+            const optionsHtml = ['<option value="auto">🎙️ EN: صوت تلقائي</option>'];
+            enVoices.forEach((v, idx) => {
+                const cleanName = v.name
+                    .replace(/Microsoft\s+/i, '')
+                    .replace(/Google\s+/i, '')
+                    .replace(/\s+Online\s+\(Natural\)/i, '')
+                    .trim();
+                const region = v.lang.includes('GB') ? 'UK' : v.lang.includes('AU') ? 'AU' : v.lang.includes('IN') ? 'IN' : 'US';
+                const selected = v.voiceURI === state.selectedEnglishVoiceURI ? 'selected' : '';
+                optionsHtml.push(`<option value="${v.voiceURI.replace(/"/g, '&quot;')}" ${selected}>${idx + 1}. ${cleanName} (${region})</option>`);
+            });
+
+            selectEl.innerHTML = optionsHtml.join('');
+        }
+
+        // تشغيل المقطع الصوتي من ملف التسجيل الرئيسي إذا تم استيراده
+        function playFromMasterBuffer(id, onEnded) {
+            const range = LECTURE_TIMESTAMPS[id];
+            if (!state.masterAudioBuffer || !range) return false;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!state.audioCtx) {
+                    state.audioCtx = new AudioContextClass();
+                    state.gainNode = state.audioCtx.createGain();
+                    state.gainNode.connect(state.audioCtx.destination);
+                }
+                if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+                state.gainNode.gain.value = state.volumeBoost;
+
+                const src = state.audioCtx.createBufferSource();
+                src.buffer = state.masterAudioBuffer;
+                src.playbackRate.value = state.speechRate;
+                src.connect(state.gainNode);
+                const [startSec, endSec] = range;
+                const dur = Math.max(0.1, endSec - startSec);
+                setActiveCard(id);
+                src.onended = () => {
+                    setActiveCard(null);
+                    if (onEnded) onEnded();
+                };
+                src.start(0, startSec, dur);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // نطق العائلة أو النبات
+        function speakItem(id, text, onEnded) {
+            const item = findItemById(id);
+            if (item && item.noAudio) {
+                showToast('هذا النبات مضاف بالاسم العلمي والإنجليزي بدون نطق صوتي');
+                if (onEnded) onEnded();
+                return;
+            }
+            if (EMBEDDED_AUDIO_DATA[id]) {
+                playDirectAudioUrl(EMBEDDED_AUDIO_DATA[id], id, onEnded);
+                return;
+            }
+            if (state.importedZipBlobs[id]) {
+                playDirectAudioUrl(state.importedZipBlobs[id], id, onEnded);
+                return;
+            }
+            if (playFromMasterBuffer(id, onEnded)) {
+                return;
+            }
+            if (state.bundledAudioBasePath !== null) {
+                const url = `${state.bundledAudioBasePath}${id}.wav`;
+                playDirectAudioUrl(url, id, onEnded);
+                return;
+            }
+            fallbackSpeechSynthesis(text, id, onEnded);
+        }
+
+        // إضافة أو إزالة نبات من المفضلة
+        function toggleFavorite(plantId) {
+            if (state.favoriteIds.has(plantId)) {
+                state.favoriteIds.delete(plantId);
+                showToast('تمت الإزالة من المفضلة');
             } else {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                document.body.appendChild(ta);
-                ta.select();
-                try { document.execCommand('copy'); showToast(`تم نسخ: ${text}`); } catch (e) {}
-                ta.remove();
+                state.favoriteIds.add(plantId);
+                showToast('تمت الإضافة إلى المفضلة ⭐');
             }
-        }
-
-        // التحقق التلقائي من وجود الصوتيات سواء داخل مجلد ./audio/ أو بجانب index.html مباشرة
-        function detectBundledAudioFolder() {
-            const probeUrl = (url) => new Promise((resolve) => {
-                try {
-                    const testAudio = new Audio(url);
-                    testAudio.preload = 'metadata';
-                    testAudio.onloadedmetadata = () => resolve(true);
-                    testAudio.onerror = () => resolve(false);
-                    setTimeout(() => resolve(false), 1500);
-                } catch (e) {
-                    resolve(false);
-                }
-            });
-
-            probeUrl('./audio/p-1.wav').then(inSubfolderWav => {
-                if (inSubfolderWav) {
-                    state.preSlicedAvailability = { ready: true, ext: 'wav', prefix: './audio/' };
-                    updatePublicAudioBadge();
-                    renderCatalog();
-                    return;
-                }
-                probeUrl('./p-1.wav').then(inRootWav => {
-                    if (inRootWav) {
-                        state.preSlicedAvailability = { ready: true, ext: 'wav', prefix: './' };
-                        updatePublicAudioBadge();
-                        renderCatalog();
-                        return;
-                    }
-                    probeUrl('./audio/p-1.mp3').then(inSubfolderMp3 => {
-                        if (inSubfolderMp3) {
-                            state.preSlicedAvailability = { ready: true, ext: 'mp3', prefix: './audio/' };
-                            updatePublicAudioBadge();
-                            renderCatalog();
-                        }
-                    });
-                });
-            });
+            safeStorage.set('botanical-favorites', JSON.stringify(Array.from(state.favoriteIds)));
+            renderFilterChips();
+            renderCatalog();
         }
 
         // رسم أزرار تصفية العائلات
         function renderFilterChips() {
             if (!filterChipsContainer) return;
-            const allActive = state.selectedFamily === 'all';
             const chips = [
-                `<button type="button" data-fam-filter="all" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${allActive ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">الكل (21 عائلة)</button>`
+                { id: 'all', label: 'الكل' },
+                { id: 'favorites', label: `⭐ المفضلة (${state.favoriteIds.size})` },
+                ...BOTANICAL_DATA.map(f => ({ id: f.id, label: f.arabicFamily }))
             ];
-            BOTANICAL_DATA.forEach(fam => {
-                const isActive = state.selectedFamily === fam.id;
-                chips.push(
-                    `<button type="button" data-fam-filter="${fam.id}" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${isActive ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">${fam.arabicFamily}</button>`
-                );
-            });
-            filterChipsContainer.innerHTML = chips.join('');
-            filterChipsContainer.querySelectorAll('[data-fam-filter]').forEach(btn => {
+
+            filterChipsContainer.innerHTML = chips.map(chip => {
+                const active = state.selectedFamily === chip.id;
+                const isFavChip = chip.id === 'favorites';
+                const activeClass = active
+                    ? (isFavChip ? 'bg-amber-500 text-white shadow-xs' : 'bg-emerald-600 text-white shadow-xs')
+                    : (isFavChip
+                        ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100'
+                        : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-100 dark:border-slate-700 hover:bg-emerald-50');
+                return `
+                    <button type="button" data-filter-id="${chip.id}" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${activeClass}">
+                        ${chip.label}
+                    </button>
+                `;
+            }).join('');
+
+            filterChipsContainer.querySelectorAll('[data-filter-id]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    state.selectedFamily = btn.getAttribute('data-fam-filter');
+                    state.selectedFamily = btn.getAttribute('data-filter-id');
                     renderFilterChips();
                     renderCatalog();
                 });
             });
         }
 
-        // رسم بطاقات العائلات والنباتات
+        // رسم البطاقات والعائلات (بالتصميم الزمردي المتدرج المطابق للصورة)
         function renderCatalog() {
+            if (!catalogContainer) return;
             const q = state.searchQuery.trim().toLowerCase();
-            let totalVisiblePlants = 0;
+            const isFavFilter = state.selectedFamily === 'favorites';
 
-            const sectionsHtml = BOTANICAL_DATA.map((family, famIdx) => {
-                if (state.selectedFamily !== 'all' && state.selectedFamily !== family.id) return '';
-
-                const familyMatches =
-                    family.arabicFamily.toLowerCase().includes(q) ||
-                    family.scientificFamily.toLowerCase().includes(q);
-
-                const matchingPlants = family.plants.filter(plant => {
-                    if (!q || familyMatches) return true;
-                    return (
-                        plant.arabic.toLowerCase().includes(q) ||
-                        plant.scientific.toLowerCase().includes(q) ||
-                        plant.phonetic.toLowerCase().includes(q)
+            const filteredFamilies = BOTANICAL_DATA
+                .filter(fam => state.selectedFamily === 'all' || isFavFilter || fam.id === state.selectedFamily)
+                .map(fam => {
+                    const familyMatches = q && (
+                        fam.arabicFamily.toLowerCase().includes(q) ||
+                        fam.scientificFamily.toLowerCase().includes(q)
                     );
-                });
 
-                if (matchingPlants.length === 0) return '';
-                totalVisiblePlants += matchingPlants.length;
+                    const plants = fam.plants.filter(p => {
+                        if (isFavFilter && !state.favoriteIds.has(p.id)) return false;
+                        if (!q || familyMatches) return true;
+                        return (
+                            p.arabic.toLowerCase().includes(q) ||
+                            p.scientific.toLowerCase().includes(q) ||
+                            (p.english && p.english.toLowerCase().includes(q))
+                        );
+                    });
 
-                const plantsGridHtml = matchingPlants.map((plant) => {
+                    return { ...fam, plants };
+                })
+                .filter(fam => fam.plants.length > 0);
+
+            if (filteredFamilies.length === 0) {
+                catalogContainer.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+            if (emptyState) emptyState.classList.add('hidden');
+
+            catalogContainer.innerHTML = filteredFamilies.map(fam => {
+                const plantsHtml = fam.plants.map(plant => {
+                    const isFav = state.favoriteIds.has(plant.id);
                     const isHiddenInQuiz = state.quizMode && !state.revealedIds.has(plant.id);
-                    const plantNum = plant.id.replace('p-', '');
+                    const hasNoAudio = Boolean(plant.noAudio);
 
                     return `
-                        <div data-card-id="${plant.id}" data-speak-text="${plant.scientific}" class="plant-card group relative bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs hover:shadow-md hover:border-emerald-400 dark:hover:border-emerald-600 transition cursor-pointer flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-start justify-between gap-2">
-                                    <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold latin-text">#${plantNum}</span>
-                                    <div class="flex items-center gap-1.5">
-                                        <div class="sound-waves hidden flex items-end gap-0.5 h-3.5 px-1">
-                                            <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
-                                            <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
-                                            <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
+                        <div data-speak-id="${plant.id}" data-speak-text="${plant.scientific}" role="button" tabindex="0"
+                            class="plant-card group relative bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-100/90 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-2xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">${plant.arabic}</h3>
+                                    ${plant.english ? `
+                                        <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                                            <span class="latin-text text-xs font-semibold text-teal-700 dark:text-teal-400">${plant.english}</span>
+                                            <button type="button" data-en-speak="${plant.english.replace(/"/g, '&quot;')}" data-card-id="${plant.id}" title="نطق الاسم الإنجليزي"
+                                                class="en-speak-btn px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-600 hover:text-white text-[10px] font-bold inline-flex items-center gap-1 transition">
+                                                <span>🔊</span><span>EN</span>
+                                            </button>
                                         </div>
-                                        <button type="button" data-copy-text="${plant.scientific}" title="نسخ الاسم العلمي" class="copy-btn p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                                        </button>
-                                    </div>
+                                    ` : ''}
                                 </div>
 
-                                <h3 class="mt-2.5 text-base font-extrabold text-slate-900 dark:text-white">${plant.arabic}</h3>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <!-- موجة الصوت المتحركة -->
+                                    <div class="sound-wave hidden flex items-end gap-0.5 h-3.5 px-1">
+                                        <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
+                                        <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
+                                        <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
+                                    </div>
 
-                                <div class="mt-2">
-                                    ${isHiddenInQuiz ? `
-                                        <button type="button" data-reveal-id="${plant.id}" class="reveal-btn w-full py-2 px-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-dashed border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition">
-                                            👁️ إظهار الاسم العلمي
-                                        </button>
-                                    ` : `
-                                        <p class="latin-text text-sm sm:text-base font-bold italic text-emerald-700 dark:text-emerald-400 text-left">${plant.scientific}</p>
-                                        <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/70 px-2.5 py-1 rounded-lg">${plant.phonetic}</p>
-                                    `}
+                                    <!-- زر المفضلة ⭐ -->
+                                    <button type="button" data-fav-id="${plant.id}" title="${isFav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}"
+                                        class="fav-btn w-7 h-7 rounded-xl flex items-center justify-center transition ${isFav ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-amber-500'}">
+                                        <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                                        </svg>
+                                    </button>
                                 </div>
                             </div>
 
-                            <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-emerald-600 dark:text-emerald-400 font-bold">
-                                <span class="flex items-center gap-1.5">
-                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd"/></svg>
-                                    <span>استماع للنطق</span>
-                                </span>
-                                <span class="text-[11px] text-slate-400 group-hover:text-emerald-500 transition">اضغط هنا</span>
+                            <div class="pt-1.5 border-t border-emerald-50 dark:border-slate-800/80">
+                                ${isHiddenInQuiz ? `
+                                    <button type="button" data-reveal-id="${plant.id}" class="reveal-btn w-full py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition">
+                                        👁️ إظهار الاسم العلمي
+                                    </button>
+                                ` : `
+                                    <p class="latin-text text-sm font-bold italic text-emerald-700 dark:text-emerald-400">${plant.scientific}</p>
+                                    ${plant.phonetic ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${plant.phonetic}</p>` : ''}
+                                `}
+                            </div>
+
+                            <div class="flex items-center justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800/60">
+                                <span class="text-[10px] font-semibold text-slate-400">${hasNoAudio ? 'مرجع علمي' : 'نطق بشري'}</span>
+                                ${hasNoAudio
+                                    ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-[11px] font-bold">بدون نطق</span>`
+                                    : `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 group-hover:bg-emerald-600 group-hover:text-white text-[11px] font-bold flex items-center gap-1 transition"><span>🔊</span><span>استماع</span></span>`
+                                }
                             </div>
                         </div>
                     `;
@@ -1129,52 +959,59 @@
 
                 return `
                     <section class="space-y-3">
-                        <div data-card-id="${family.id}" data-speak-text="${family.scientificFamily}" class="family-header-card bg-gradient-to-l from-emerald-600 to-teal-700 text-white rounded-2xl p-4 shadow-md cursor-pointer flex items-center justify-between gap-3 hover:brightness-105 transition">
+                        <div data-speak-id="${fam.id}" data-speak-text="${fam.scientificFamily}" role="button" tabindex="0"
+                            class="family-header flex items-center justify-between gap-3 bg-gradient-to-l from-emerald-600 to-teal-600 text-white px-4 py-3.5 rounded-2xl shadow-sm hover:shadow-md hover:from-emerald-700 hover:to-teal-700 cursor-pointer transition">
                             <div>
                                 <div class="flex items-center gap-2">
-                                    <span class="px-2 py-0.5 rounded-lg bg-white/20 text-xs font-bold">عائلة ${famIdx + 1}</span>
-                                    <h2 class="text-base sm:text-lg font-extrabold">${family.arabicFamily}</h2>
+                                    <h2 class="text-base sm:text-lg font-extrabold text-white">${fam.arabicFamily}</h2>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold">${fam.plants.length}</span>
                                 </div>
-                                <p class="latin-text text-xs sm:text-sm text-emerald-100 font-semibold mt-1 text-left">${family.scientificFamily}</p>
+                                <p class="latin-text text-xs sm:text-sm font-semibold text-emerald-50 mt-0.5">${fam.scientificFamily}</p>
                             </div>
                             <div class="flex items-center gap-2">
-                                <div class="sound-waves hidden flex items-end gap-0.5 h-4 px-1">
+                                <div class="sound-wave hidden flex items-end gap-0.5 h-4 px-1">
                                     <span class="wave-bar w-0.5 h-full bg-white rounded-full"></span>
                                     <span class="wave-bar w-0.5 h-full bg-white rounded-full"></span>
                                     <span class="wave-bar w-0.5 h-full bg-white rounded-full"></span>
                                 </div>
-                                <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd"/></svg>
-                                </span>
+                                <span class="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center text-sm backdrop-blur-xs">🔊</span>
                             </div>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                            ${plantsGridHtml}
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            ${plantsHtml}
                         </div>
                     </section>
                 `;
             }).join('');
 
-            catalogContainer.innerHTML = sectionsHtml;
-            emptyState.classList.toggle('hidden', totalVisiblePlants > 0);
-
-            // ربط أحداث النقر على البطاقات والعائلات
-            catalogContainer.querySelectorAll('.plant-card, .family-header-card').forEach(card => {
-                card.addEventListener('click', (e) => {
-                    if (e.target.closest('.copy-btn') || e.target.closest('.reveal-btn')) return;
-                    const id = card.getAttribute('data-card-id');
-                    const text = card.getAttribute('data-speak-text');
-                    speakText(text, id);
+            // ربط أحداث النقر على العائلات والبطاقات
+            catalogContainer.querySelectorAll('[data-speak-id]').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    if (e.target.closest('.fav-btn') || e.target.closest('.reveal-btn') || e.target.closest('.en-speak-btn')) return;
+                    const id = el.getAttribute('data-speak-id');
+                    const text = el.getAttribute('data-speak-text');
+                    speakItem(id, text);
                 });
             });
 
-            catalogContainer.querySelectorAll('.copy-btn').forEach(btn => {
+            // ربط أزرار نطق الاسم الإنجليزي
+            catalogContainer.querySelectorAll('.en-speak-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    copyScientificName(btn.getAttribute('data-copy-text'));
+                    speakEnglishName(btn.getAttribute('data-en-speak'), btn.getAttribute('data-card-id'));
                 });
             });
 
+            // ربط أزرار المفضلة
+            catalogContainer.querySelectorAll('.fav-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleFavorite(btn.getAttribute('data-fav-id'));
+                });
+            });
+
+            // ربط أزرار الإظهار في وضع الاختبار
             catalogContainer.querySelectorAll('.reveal-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -1186,675 +1023,399 @@
 
         // التشغيل المتتالي
         function stopAutoPlay() {
-            state.autoPlayActive = false;
-            state.autoPlayQueue = [];
-            state.autoPlayIndex = 0;
-            stopAllSpeech();
-            if (autoPlayIcon) autoPlayIcon.textContent = '▶';
-            if (autoPlayText) autoPlayText.textContent = 'تشغيل متتالي';
-            if (autoPlayBtn) autoPlayBtn.classList.remove('bg-rose-100', 'text-rose-700', 'border-rose-300');
+            state.autoPlaying = false;
+            if (state.activeAudio) {
+                state.activeAudio.pause();
+                state.activeAudio = null;
+            }
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            setActiveCard(null);
+            const icon = document.getElementById('autoPlayIcon');
+            const text = document.getElementById('autoPlayText');
+            if (icon) icon.textContent = '▶';
+            if (text) text.textContent = 'تشغيل متتالي';
+        }
+
+        function playNextInQueue() {
+            if (!state.autoPlaying || state.autoPlayIndex >= state.autoPlayQueue.length) {
+                stopAutoPlay();
+                return;
+            }
+            const current = state.autoPlayQueue[state.autoPlayIndex++];
+            speakItem(current.id, current.text, () => {
+                if (state.autoPlaying) {
+                    setTimeout(playNextInQueue, 350);
+                }
+            });
         }
 
         function startAutoPlay() {
-            const visibleCards = Array.from(catalogContainer.querySelectorAll('.plant-card'));
-            if (visibleCards.length === 0) return;
+            const visibleCards = Array.from(catalogContainer.querySelectorAll('[data-speak-id]'));
+            state.autoPlayQueue = visibleCards
+                .map(el => ({
+                    id: el.getAttribute('data-speak-id'),
+                    text: el.getAttribute('data-speak-text')
+                }))
+                .filter(item => {
+                    const obj = findItemById(item.id);
+                    return !(obj && obj.noAudio);
+                });
 
-            state.autoPlayActive = true;
-            state.autoPlayQueue = visibleCards.map(c => ({
-                id: c.getAttribute('data-card-id'),
-                text: c.getAttribute('data-speak-text')
-            }));
+            if (state.autoPlayQueue.length === 0) {
+                showToast('لا توجد عناصر صوتية للتشغيل');
+                return;
+            }
+            state.autoPlaying = true;
             state.autoPlayIndex = 0;
-
-            autoPlayIcon.textContent = '⏹';
-            autoPlayText.textContent = 'إيقاف';
-            autoPlayBtn.classList.add('bg-rose-100', 'text-rose-700', 'border-rose-300');
-
-            const playNext = () => {
-                if (!state.autoPlayActive || state.autoPlayIndex >= state.autoPlayQueue.length) {
-                    stopAutoPlay();
-                    return;
-                }
-                const item = state.autoPlayQueue[state.autoPlayIndex];
-                const el = document.querySelector(`[data-card-id="${item.id}"]`);
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-                speakText(item.text, item.id, () => {
-                    if (!state.autoPlayActive) return;
-                    state.autoPlayIndex++;
-                    setTimeout(playNext, 350);
-                });
-            };
-
-            playNext();
+            const icon = document.getElementById('autoPlayIcon');
+            const text = document.getElementById('autoPlayText');
+            if (icon) icon.textContent = '⏹';
+            if (text) text.textContent = 'إيقاف';
+            playNextInQueue();
         }
 
-        // استيراد ملف الـ ZIP الجاهز
-        async function handleZipImport(file, isPublicUser = false) {
-            try {
-                const zip = await JSZip.loadAsync(file);
-                let loadedAudioCount = 0;
-                const compressedDataUrlMap = {};
-
-                for (const path of Object.keys(zip.files)) {
-                    const match = path.match(/(?:^|\/)(?:audio\/)?((?:fam|p)-\d+)\.(wav|mp3|ogg|m4a)$/i);
-                    if (match && !zip.files[path].dir) {
-                        const itemId = match[1];
-                        const blob = await zip.files[path].async('blob');
-                        const highQualityUrl = await compressAudioBlobToDataUrl(blob);
-                        state.importedZipBlobs[itemId] = highQualityUrl;
-                        compressedDataUrlMap[itemId] = highQualityUrl;
-                        loadedAudioCount++;
+        // اكتشاف مجلد الصوتيات المرفق تلقائياً
+        async function detectBundledAudio() {
+            for (const base of ['./', 'audio/']) {
+                try {
+                    const res = await fetch(`${base}p-1.wav`, { method: 'HEAD' });
+                    if (res.ok) {
+                        state.bundledAudioBasePath = base;
+                        return;
                     }
-                }
+                } catch (e) {}
+            }
+        }
 
-                const htmlEntry = zip.file('index.html');
-                if (htmlEntry) {
-                    const htmlContent = await htmlEntry.async('string');
-                    const tsMatch = htmlContent.match(/const LECTURE_TIMESTAMPS = (\{[\s\S]*?\});/);
-                    if (tsMatch && tsMatch[1]) {
-                        try {
-                            const parsed = JSON.parse(tsMatch[1]);
-                            Object.assign(LECTURE_TIMESTAMPS, parsed);
-                            safeStorage.set('botanical-custom-timestamps', JSON.stringify(LECTURE_TIMESTAMPS));
-                        } catch (e) {}
-                    }
-                }
+        // تهيئة التطبيق عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            if (safeStorage.get('botanical-theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
 
-                if (loadedAudioCount > 0) {
-                    await saveClipsToIndexedDB(compressedDataUrlMap);
-                    updatePublicAudioBadge();
-                    updateDevStudioUI();
+            // البحث
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    state.searchQuery = searchInput.value;
+                    if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
                     renderCatalog();
-                    if (isPublicUser) {
-                        showToast('✅ تم رفع الملف وتثبيت الصوتيات في المتصفح بنجاح! يمكنك الاستماع الآن.');
-                    } else {
-                        showToast(`✅ تم تشغيل وحفظ ${loadedAudioCount} مقطع صوتي بنجاح!`);
-                    }
-                } else {
-                    showToast('لم يتم العثور على مجلد audio/ داخل ملف الـ ZIP', 'warning');
+                });
+            }
+            if (clearSearchBtn) {
+                clearSearchBtn.addEventListener('click', () => {
+                    searchInput.value = '';
+                    state.searchQuery = '';
+                    clearSearchBtn.classList.add('hidden');
+                    renderCatalog();
+                });
+            }
+
+            // التشغيل المتتالي
+            const autoPlayBtn = document.getElementById('autoPlayBtn');
+            if (autoPlayBtn) {
+                autoPlayBtn.addEventListener('click', () => {
+                    if (state.autoPlaying) stopAutoPlay();
+                    else startAutoPlay();
+                });
+            }
+
+            // سرعة النطق
+            const speedToggleBtn = document.getElementById('speedToggleBtn');
+            if (speedToggleBtn) {
+                const rates = [1.0, 0.85, 0.75, 1.15];
+                let rateIdx = 0;
+                speedToggleBtn.addEventListener('click', () => {
+                    rateIdx = (rateIdx + 1) % rates.length;
+                    state.speechRate = rates[rateIdx];
+                    speedToggleBtn.textContent = `${state.speechRate.toFixed(2).replace(/\.00$/, '.0')}x`;
+                    showToast(`سرعة النطق: ${speedToggleBtn.textContent}`);
+                });
+            }
+
+            // تبديل مستوى الصوت بين 100% (افتراضي) و 300% فقط
+            const volumeBoostBtn = document.getElementById('volumeBoostBtn');
+            if (volumeBoostBtn) {
+                volumeBoostBtn.addEventListener('click', () => {
+                    state.volumeBoost = state.volumeBoost === 1.0 ? 3.0 : 1.0;
+                    if (state.gainNode) state.gainNode.gain.value = state.volumeBoost;
+                    const pct = Math.round(state.volumeBoost * 100);
+                    volumeBoostBtn.textContent = `🔊 ${pct}%`;
+                    volumeBoostBtn.classList.toggle('bg-emerald-600', state.volumeBoost === 3.0);
+                    volumeBoostBtn.classList.toggle('text-white', state.volumeBoost === 3.0);
+                    showToast(`مستوى الصوت: ${pct}%`);
+                });
+            }
+
+            // قائمة اختيار صوت نطق الإنجليزية
+            const englishVoiceSelect = document.getElementById('englishVoiceSelect');
+            if (englishVoiceSelect) {
+                populateEnglishVoices();
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.onvoiceschanged = populateEnglishVoices;
                 }
-            } catch (err) {
-                showToast('تعذر قراءة ملف الـ ZIP', 'warning');
-            }
-        }
-
-        // وظائف الاستوديو
-        function populateStudioSelect() {
-            studioClipSelect.innerHTML = ALL_ITEMS.map(item =>
-                `<option value="${item.id}">${item.id} — ${item.arabic} (${item.scientific})</option>`
-            ).join('');
-        }
-
-        function drawStudioWaveform() {
-            if (!waveformCanvas) return;
-            const ctx = waveformCanvas.getContext('2d');
-            const rect = waveformCanvas.getBoundingClientRect();
-            const width = Math.max(200, Math.floor(rect.width || 400));
-            const height = 96;
-            waveformCanvas.width = width;
-            waveformCanvas.height = height;
-
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(0, 0, width, height);
-
-            const win = LECTURE_TIMESTAMPS[state.studioSelectedId] || [0, 2];
-            const viewStart = Math.max(0, win[0] - 2);
-            const viewEnd = win[1] + 2;
-            const viewSpan = Math.max(0.1, viewEnd - viewStart);
-
-            wfWindowStart.textContent = formatTime(viewStart);
-            wfWindowEnd.textContent = formatTime(viewEnd);
-
-            const selX1 = ((win[0] - viewStart) / viewSpan) * width;
-            const selX2 = ((win[1] - viewStart) / viewSpan) * width;
-
-            ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
-            ctx.fillRect(selX1, 0, Math.max(2, selX2 - selX1), height);
-
-            if (state.lectureAudioReady && state.lectureAudioBuffer) {
-                const data = state.lectureAudioBuffer.getChannelData(0);
-                const sr = state.lectureAudioBuffer.sampleRate;
-                const startSample = Math.floor(viewStart * sr);
-                const endSample = Math.min(data.length, Math.floor(viewEnd * sr));
-                const step = Math.max(1, Math.floor((endSample - startSample) / width));
-
-                ctx.strokeStyle = '#34d399';
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                for (let x = 0; x < width; x++) {
-                    let peak = 0;
-                    const idx = startSample + x * step;
-                    for (let j = 0; j < step && idx + j < data.length; j += 4) {
-                        const v = Math.abs(data[idx + j]);
-                        if (v > peak) peak = v;
-                    }
-                    const barH = Math.max(2, peak * (height * 0.85));
-                    ctx.moveTo(x, (height - barH) / 2);
-                    ctx.lineTo(x, (height + barH) / 2);
-                }
-                ctx.stroke();
-            } else {
-                ctx.fillStyle = '#64748b';
-                ctx.font = '12px Cairo, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('قم باستيراد ملف المحاضرة الصوتي لعرض الموجة الصوتية هنا', width / 2, height / 2 + 4);
-            }
-        }
-
-        function updateDevStudioUI() {
-            if (remoteZipUrlInput && DEFAULT_REMOTE_ZIP_URL) {
-                remoteZipUrlInput.value = DEFAULT_REMOTE_ZIP_URL;
-            }
-            const zipCount = Object.keys(state.importedZipBlobs).length;
-            const embCount = Object.keys(EMBEDDED_AUDIO_DATA).length;
-            if (zipCount > 0) {
-                studioAudioStatus.textContent = `✅ تم تحميل ${zipCount} مقطعاً صوتياً من ملف الـ ZIP بنجاح`;
-            } else if (state.lectureAudioReady) {
-                studioAudioStatus.textContent = '✅ ملف المحاضرة الصوتي جاهز للتقطيع والمعاينة';
-            } else if (embCount > 0) {
-                studioAudioStatus.textContent = `✅ يحتوي الملف حالياً على ${embCount} صوتاً مدمجاً`;
-            } else if (state.preSlicedAvailability.ready) {
-                studioAudioStatus.textContent = '✅ مجلد الصوتيات متصل وجاهز';
-            } else {
-                studioAudioStatus.textContent = 'جاهز للاستيراد والتعديل';
-            }
-            drawStudioWaveform();
-        }
-
-        function selectStudioClip(id, autoPlay = false) {
-            state.studioSelectedId = id;
-            studioClipSelect.value = id;
-            const win = LECTURE_TIMESTAMPS[id] || [0, 2];
-            studioStartInput.value = formatTime(win[0]);
-            studioEndInput.value = formatTime(win[1]);
-            drawStudioWaveform();
-            if (autoPlay) {
-                speakText('', id);
-            }
-        }
-
-        // فتح الاستوديو بـ 5 ضغطات متتالية على أيقونة الكتاب
-        let studioTapCount = 0;
-        let studioTapTimer = null;
-        secretStudioTrigger.addEventListener('click', () => {
-            studioTapCount++;
-            clearTimeout(studioTapTimer);
-            studioTapTimer = setTimeout(() => { studioTapCount = 0; }, 1500);
-            if (studioTapCount >= 5) {
-                studioTapCount = 0;
-                devStudioModal.classList.remove('hidden');
-                selectStudioClip(state.studioSelectedId, false);
-                updateDevStudioUI();
-            }
-        });
-
-        // أحداث شريط البحث وأدوات التحكم العلوية
-        searchInput.addEventListener('input', (e) => {
-            state.searchQuery = e.target.value;
-            clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
-            renderCatalog();
-        });
-
-        clearSearchBtn.addEventListener('click', () => {
-            state.searchQuery = '';
-            searchInput.value = '';
-            clearSearchBtn.classList.add('hidden');
-            renderCatalog();
-        });
-
-        const SPEEDS = [1.0, 0.85, 0.7, 1.25];
-        speedToggleBtn.addEventListener('click', () => {
-            const nextIdx = (SPEEDS.indexOf(state.speechRate) + 1) % SPEEDS.length;
-            state.speechRate = SPEEDS[nextIdx];
-            speedToggleBtn.textContent = `${state.speechRate.toFixed(state.speechRate === 0.85 || state.speechRate === 1.25 ? 2 : 1)}x`;
-            showToast(`سرعة النطق: ${speedToggleBtn.textContent}`);
-        });
-
-        quizToggleBtn.addEventListener('click', () => {
-            state.quizMode = !state.quizMode;
-            state.revealedIds.clear();
-            quizToggleBtn.classList.toggle('bg-amber-500', state.quizMode);
-            quizToggleBtn.classList.toggle('text-white', state.quizMode);
-            quizToggleBtn.textContent = state.quizMode ? 'إنهاء الاختبار' : 'وضع الاختبار';
-            renderCatalog();
-        });
-
-        themeToggleBtn.addEventListener('click', () => {
-            const isDark = document.documentElement.classList.toggle('dark');
-            safeStorage.set('botanical-theme', isDark ? 'dark' : 'light');
-        });
-        if (safeStorage.get('botanical-theme') === 'dark') {
-            document.documentElement.classList.add('dark');
-        }
-
-        autoPlayBtn.addEventListener('click', () => {
-            if (state.autoPlayActive) {
-                stopAutoPlay();
-            } else {
-                startAutoPlay();
-            }
-        });
-
-        // بناء الكود المستقل المدمج بالصوتيات
-        async function buildStandaloneHtmlWithAudio(progressCallback) {
-            const zipKeys = Object.keys(state.importedZipBlobs);
-            const embeddedMap = {};
-            let doneCount = 0;
-
-            for (const item of ALL_ITEMS) {
-                const audioSrc = state.importedZipBlobs[item.id] || EMBEDDED_AUDIO_DATA[item.id];
-                if (audioSrc) {
-                    if (typeof audioSrc === 'string' && audioSrc.startsWith('data:')) {
-                        embeddedMap[item.id] = audioSrc;
-                    } else {
-                        const resp = await fetch(audioSrc);
-                        const blob = await resp.blob();
-                        embeddedMap[item.id] = await compressAudioBlobToDataUrl(blob);
-                    }
-                    doneCount++;
-                    if (progressCallback) progressCallback(doneCount, zipKeys.length);
-                }
+                englishVoiceSelect.addEventListener('change', () => {
+                    state.selectedEnglishVoiceURI = englishVoiceSelect.value;
+                    safeStorage.set('botanical-en-voice', state.selectedEnglishVoiceURI);
+                    const label = englishVoiceSelect.options[englishVoiceSelect.selectedIndex]?.textContent || '';
+                    showToast(`صوت الإنجليزية: ${label}`);
+                });
             }
 
-            const cleanDoc = document.documentElement.cloneNode(true);
-            cleanDoc.querySelectorAll('base, script[src*="atari"], script[src*="googleapis.com/embeds"]').forEach(el => el.remove());
-
-            const dlBtn = cleanDoc.querySelector('#publicDownloadOfflineBtn');
-            if (dlBtn) {
-                dlBtn.classList.add('hidden');
-                dlBtn.removeAttribute('disabled');
-                dlBtn.innerHTML = '<span>💾</span><span>حفظ نسخة جاهزة على جهازي</span>';
-            }
-            const upText = cleanDoc.querySelector('#publicZipUploadText');
-            if (upText) upText.textContent = 'الصوتيات مدمجة ✓';
-
-            const catalogEl = cleanDoc.querySelector('#catalogContainer');
-            if (catalogEl) catalogEl.innerHTML = '';
-            const chipsEl = cleanDoc.querySelector('#filterChipsContainer');
-            if (chipsEl) chipsEl.innerHTML = '';
-            const modalEl = cleanDoc.querySelector('#devStudioModal');
-            if (modalEl) modalEl.classList.add('hidden');
-
-            let standaloneHtml = '<!DOCTYPE html>\n' + cleanDoc.outerHTML;
-            standaloneHtml = standaloneHtml.replace(
-                /const LECTURE_TIMESTAMPS = \{[\s\S]*?\};/,
-                `const LECTURE_TIMESTAMPS = ${JSON.stringify(LECTURE_TIMESTAMPS)};`
-            );
-            standaloneHtml = standaloneHtml.replace(
-                /const EMBEDDED_AUDIO_DATA = \{[\s\S]*?\};/,
-                `const EMBEDDED_AUDIO_DATA = ${JSON.stringify(embeddedMap)};`
-            );
-            standaloneHtml = standaloneHtml.replace(
-                /let DEFAULT_REMOTE_ZIP_URL = "[^"]*";/,
-                `let DEFAULT_REMOTE_ZIP_URL = ${JSON.stringify(DEFAULT_REMOTE_ZIP_URL)};`
-            );
-            return { standaloneHtml, doneCount };
-        }
-
-        publicDownloadOfflineBtn.addEventListener('click', async () => {
-            if (Object.keys(state.importedZipBlobs).length === 0) return;
-            publicDownloadOfflineBtn.disabled = true;
-            publicDownloadOfflineBtn.textContent = '⏳ جاري تجهيز النسخة...';
-            try {
-                const { standaloneHtml } = await buildStandaloneHtmlWithAudio();
-                const outBlob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(outBlob);
-                a.download = 'موسوعة_نطق_النباتات_جاهزة.html';
-                a.click();
-                showToast('✅ تم تنزيل النسخة الجاهزة! افتحها في أي وقت بدون الحاجة لرفع ملفات.');
-            } catch (e) {
-                showToast('حدث خطأ أثناء تجهيز الملف', 'warning');
-            } finally {
-                publicDownloadOfflineBtn.disabled = false;
-                publicDownloadOfflineBtn.innerHTML = '<span>💾</span><span>حفظ نسخة جاهزة على جهازي</span>';
-            }
-        });
-
-        exportSingleHtmlBtn.addEventListener('click', async () => {
-            const zipKeys = Object.keys(state.importedZipBlobs);
-            if (zipKeys.length === 0) {
-                showToast('يرجى استيراد ملف الـ ZIP الجاهز أولاً من الزر الأخضر أعلاه', 'warning');
-                return;
+            // وضع الاختبار
+            const quizToggleBtn = document.getElementById('quizToggleBtn');
+            if (quizToggleBtn) {
+                quizToggleBtn.addEventListener('click', () => {
+                    state.quizMode = !state.quizMode;
+                    state.revealedIds.clear();
+                    quizToggleBtn.classList.toggle('bg-amber-500', state.quizMode);
+                    quizToggleBtn.classList.toggle('text-white', state.quizMode);
+                    renderCatalog();
+                    showToast(state.quizMode ? 'تم تفعيل وضع الاختبار' : 'تم إيقاف وضع الاختبار');
+                });
             }
 
-            exportSingleHtmlBtn.disabled = true;
-            exportSingleHtmlBtn.textContent = '⏳ جاري ضغط الصوتيات ودمجها داخل الملف...';
-            showToast('جاري ضغط الـ 92 مقطعاً صوتياً ودمجها في ملف واحد، انتظر لحظات...');
+            // تبديل المظهر
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    const isDark = document.documentElement.classList.toggle('dark');
+                    safeStorage.set('botanical-theme', isDark ? 'dark' : 'light');
+                });
+            }
 
-            try {
-                const { standaloneHtml, doneCount } = await buildStandaloneHtmlWithAudio((done, total) => {
-                    if (done % 10 === 0) {
-                        exportSingleHtmlBtn.textContent = `⏳ جاري الدمج (${done} / ${total})...`;
+            // استوديو المطور السري (5 ضغطات على أيقونة الكتاب)
+            const secretStudioTrigger = document.getElementById('secretStudioTrigger');
+            const devStudioModal = document.getElementById('devStudioModal');
+            const closeDevStudioBtn = document.getElementById('closeDevStudioBtn');
+            if (secretStudioTrigger && devStudioModal) {
+                secretStudioTrigger.addEventListener('click', () => {
+                    state.studioSecretClicks++;
+                    clearTimeout(state.studioClickTimer);
+                    state.studioClickTimer = setTimeout(() => { state.studioSecretClicks = 0; }, 1200);
+                    if (state.studioSecretClicks >= 5) {
+                        state.studioSecretClicks = 0;
+                        devStudioModal.classList.remove('hidden');
                     }
                 });
-
-                const outBlob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(outBlob);
-                a.download = 'Botanical_Google_Sites_Ready.html';
-                a.click();
-
-                showToast(`✅ تم تصدير الملف المدمج بنجاح (${doneCount} صوتاً)!`);
-            } catch (err) {
-                showToast('حدث خطأ أثناء ضغط الصوتيات', 'warning');
-            } finally {
-                exportSingleHtmlBtn.disabled = false;
-                exportSingleHtmlBtn.textContent = '🌐 تصدير ملف HTML واحد مدمج بالصوتيات (جاهز لـ Google Sites)';
             }
-        });
-
-        copySingleHtmlBtn.addEventListener('click', async () => {
-            const zipKeys = Object.keys(state.importedZipBlobs);
-            if (zipKeys.length === 0) {
-                showToast('يرجى استيراد ملف الـ ZIP الجاهز أولاً من الزر الأخضر أعلاه', 'warning');
-                return;
+            if (closeDevStudioBtn && devStudioModal) {
+                closeDevStudioBtn.addEventListener('click', () => devStudioModal.classList.add('hidden'));
             }
 
-            copySingleHtmlBtn.disabled = true;
-            copySingleHtmlBtn.textContent = '⏳ جاري تجهيز الكود ونسخه...';
+            // استيراد حزمة الصوتيات ZIP
+            async function handleZipUpload(file) {
+                if (!file || typeof JSZip === 'undefined') return;
+                try {
+                    const zip = await JSZip.loadAsync(file);
+                    let count = 0;
+                    for (const [filename, entry] of Object.entries(zip.files)) {
+                        if (entry.dir) continue;
+                        const match = filename.match(/((?:fam|p)-\d+)\.(wav|mp3|m4a|ogg)$/i);
+                        if (match) {
+                            const id = match[1];
+                            const blob = await entry.async('blob');
+                            state.importedZipBlobs[id] = URL.createObjectURL(blob);
+                            state.importedZipRawBlobs[id] = { blob, ext: match[2].toLowerCase() };
+                            count++;
+                        }
+                    }
+                    const statusEl = document.getElementById('studioAudioStatus');
+                    if (statusEl) statusEl.textContent = `تم تحميل ${count} مقطع صوتي بنجاح وجاهز للتصدير`;
+                    const dlOfflineBtn = document.getElementById('publicDownloadOfflineBtn');
+                    if (dlOfflineBtn && count > 0) dlOfflineBtn.classList.remove('hidden');
+                    showToast(`تم تحميل ${count} مقطع صوتي بنجاح!`);
+                } catch (err) {
+                    showToast('تعذر قراءة ملف ZIP');
+                }
+            }
 
-            try {
-                const { standaloneHtml, doneCount } = await buildStandaloneHtmlWithAudio((done, total) => {
-                    if (done % 10 === 0) {
-                        copySingleHtmlBtn.textContent = `⏳ جاري التجهيز (${done} / ${total})...`;
+            const studioZipBundleInput = document.getElementById('studioZipBundleInput');
+            if (studioZipBundleInput) {
+                studioZipBundleInput.addEventListener('change', (e) => handleZipUpload(e.target.files[0]));
+            }
+
+            // استيراد التسجيل الصوتي الأصلي
+            const studioMasterFileInput = document.getElementById('studioMasterFileInput');
+            if (studioMasterFileInput) {
+                studioMasterFileInput.addEventListener('change', async (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    try {
+                        showToast('جاري فك تشفير الملف الصوتي...');
+                        const arrayBuf = await file.arrayBuffer();
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        if (!state.audioCtx) state.audioCtx = new AudioContextClass();
+                        state.masterAudioBuffer = await state.audioCtx.decodeAudioData(arrayBuf);
+                        const statusEl = document.getElementById('studioAudioStatus');
+                        if (statusEl) statusEl.textContent = `تم تحميل التسجيل الأصلي (${state.masterAudioBuffer.duration.toFixed(1)} ثانية)`;
+                        showToast('تم تحميل التسجيل الأصلي بنجاح!');
+                    } catch (err) {
+                        showToast('تعذر قراءة الملف الصوتي');
                     }
                 });
-
-                await navigator.clipboard.writeText(standaloneHtml);
-                showToast(`✅ تم نسخ الكود الكامل المدمج بـ (${doneCount} صوتاً)! الصقه الآن في Google Sites`);
-            } catch (err) {
-                showToast('حجم الكود كبير على الحافظة، استخدم زر التصدير البنفسجي أعلاه ثم افتح الملف وانسخه', 'warning');
-            } finally {
-                copySingleHtmlBtn.disabled = false;
-                copySingleHtmlBtn.textContent = '📋 نسخ كود HTML المدمج بالصوتيات (للصق المباشر في Google Sites)';
             }
-        });
 
-        closeDevStudioBtn.addEventListener('click', () => {
-            devStudioModal.classList.add('hidden');
-        });
-
-        publicZipBundleInput.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (file) handleZipImport(file, true);
-            publicZipBundleInput.value = '';
-        });
-
-        autoFetchAudioBtn.addEventListener('click', () => {
-            if (DEFAULT_REMOTE_ZIP_URL) {
-                fetchAndInstallRemoteZip(DEFAULT_REMOTE_ZIP_URL, false);
-            }
-        });
-
-        saveRemoteUrlBtn.addEventListener('click', async () => {
-            const url = remoteZipUrlInput.value.trim();
-            DEFAULT_REMOTE_ZIP_URL = url;
-            safeStorage.set('botanical-remote-zip-url', url);
-            updatePublicAudioBadge();
-            if (url) {
-                await fetchAndInstallRemoteZip(url, false);
-            } else {
-                showToast('تم مسح الرابط التلقائي');
-            }
-        });
-
-        studioZipBundleInput.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (file) handleZipImport(file, false);
-            studioZipBundleInput.value = '';
-        });
-
-        studioMasterFileInput.addEventListener('change', async (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            showToast('جاري فك تشفير ملف المحاضرة الصوتي...');
-            try {
-                const arrayBuffer = await file.arrayBuffer();
-                if (!state.audioCtx) {
-                    state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                state.lectureAudioBuffer = await state.audioCtx.decodeAudioData(arrayBuffer);
-                state.lectureAudioReady = true;
-                updateDevStudioUI();
-                renderCatalog();
-                showToast('✅ تم تحميل ملف المحاضرة الصوتي في الاستوديو بنجاح!');
-            } catch (err) {
-                showToast('تعذر قراءة الملف الصوتي', 'warning');
-            }
-            studioMasterFileInput.value = '';
-        });
-
-        studioJsonFileInput.addEventListener('change', async (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            try {
-                const text = await file.text();
-                if (file.name.endsWith('.html')) {
-                    const tsMatch = text.match(/const LECTURE_TIMESTAMPS = (\{[\s\S]*?\});/);
-                    if (tsMatch && tsMatch[1]) {
-                        Object.assign(LECTURE_TIMESTAMPS, JSON.parse(tsMatch[1]));
-                    }
-                } else {
-                    const arr = JSON.parse(text);
-                    if (Array.isArray(arr)) {
-                        arr.forEach(item => {
-                            if (item.id && item.start_time && item.end_time) {
-                                const key = String(item.id).startsWith('fam-') || String(item.id).startsWith('p-')
-                                    ? String(item.id)
-                                    : `p-${item.id}`;
-                                LECTURE_TIMESTAMPS[key] = [parseTime(item.start_time), parseTime(item.end_time)];
-                            }
-                        });
-                    } else if (typeof arr === 'object') {
-                        Object.assign(LECTURE_TIMESTAMPS, arr);
-                    }
-                }
-                safeStorage.set('botanical-custom-timestamps', JSON.stringify(LECTURE_TIMESTAMPS));
-                updateDevStudioUI();
-                showToast('✅ تم استيراد التوقيتات وتحديثها بنجاح!');
-            } catch (err) {
-                showToast('تعذر قراءة ملف التوقيتات', 'warning');
-            }
-            studioJsonFileInput.value = '';
-        });
-
-        studioClipSelect.addEventListener('change', () => {
-            selectStudioClip(studioClipSelect.value, true);
-        });
-
-        function applyStudioTimeInputs(autoPlay = true) {
-            const s = parseTime(studioStartInput.value);
-            const e = Math.max(s + 0.1, parseTime(studioEndInput.value));
-            LECTURE_TIMESTAMPS[state.studioSelectedId] = [Number(s.toFixed(2)), Number(e.toFixed(2))];
-            safeStorage.set('botanical-custom-timestamps', JSON.stringify(LECTURE_TIMESTAMPS));
-            selectStudioClip(state.studioSelectedId, autoPlay);
-        }
-
-        studioStartInput.addEventListener('change', () => applyStudioTimeInputs(true));
-        studioEndInput.addEventListener('change', () => applyStudioTimeInputs(true));
-
-        document.querySelectorAll('[data-adjust]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const [target, deltaStr] = btn.getAttribute('data-adjust').split(':');
-                const delta = parseFloat(deltaStr) || 0;
-                const win = LECTURE_TIMESTAMPS[state.studioSelectedId] || [0, 2];
-                if (target === 'start') {
-                    win[0] = Math.max(0, Number((win[0] + delta).toFixed(2)));
-                } else {
-                    win[1] = Math.max(win[0] + 0.1, Number((win[1] + delta).toFixed(2)));
-                }
-                LECTURE_TIMESTAMPS[state.studioSelectedId] = win;
-                safeStorage.set('botanical-custom-timestamps', JSON.stringify(LECTURE_TIMESTAMPS));
-                selectStudioClip(state.studioSelectedId, true);
-            });
-        });
-
-        let wfDragStartX = null;
-        waveformCanvas.addEventListener('mousedown', (e) => {
-            const rect = waveformCanvas.getBoundingClientRect();
-            wfDragStartX = e.clientX - rect.left;
-        });
-        waveformCanvas.addEventListener('mouseup', (e) => {
-            if (wfDragStartX === null) return;
-            const rect = waveformCanvas.getBoundingClientRect();
-            const endX = e.clientX - rect.left;
-            const win = LECTURE_TIMESTAMPS[state.studioSelectedId] || [0, 2];
-            const viewStart = Math.max(0, win[0] - 2);
-            const viewEnd = win[1] + 2;
-            const span = Math.max(0.1, viewEnd - viewStart);
-            const xMin = Math.min(wfDragStartX, endX);
-            const xMax = Math.max(wfDragStartX, endX);
-            if (xMax - xMin > 5) {
-                const newS = Number((viewStart + (xMin / rect.width) * span).toFixed(2));
-                const newE = Number((viewStart + (xMax / rect.width) * span).toFixed(2));
-                LECTURE_TIMESTAMPS[state.studioSelectedId] = [newS, Math.max(newS + 0.1, newE)];
-                safeStorage.set('botanical-custom-timestamps', JSON.stringify(LECTURE_TIMESTAMPS));
-                selectStudioClip(state.studioSelectedId, true);
-            }
-            wfDragStartX = null;
-        });
-
-        studioPlayClipBtn.addEventListener('click', () => {
-            selectStudioClip(state.studioSelectedId, true);
-        });
-
-        studioPrevBtn.addEventListener('click', () => {
-            const idx = ALL_ITEMS.findIndex(i => i.id === state.studioSelectedId);
-            if (idx > 0) selectStudioClip(ALL_ITEMS[idx - 1].id, true);
-        });
-
-        studioNextBtn.addEventListener('click', () => {
-            const idx = ALL_ITEMS.findIndex(i => i.id === state.studioSelectedId);
-            if (idx >= 0 && idx < ALL_ITEMS.length - 1) selectStudioClip(ALL_ITEMS[idx + 1].id, true);
-        });
-
-        copyTimestampsJsonBtn.addEventListener('click', () => {
-            copyScientificName(JSON.stringify(LECTURE_TIMESTAMPS, null, 2));
-        });
-
-        exportWebBundleBtn.addEventListener('click', async () => {
-            if (typeof JSZip === 'undefined') {
-                showToast('مكتبة التصدير غير متوفرة', 'warning');
-                return;
-            }
-            showToast('جاري تجهيز حزمة الموقع للتحميل...');
-            try {
-                const zip = new JSZip();
-                const cleanDoc = document.documentElement.cloneNode(true);
-                cleanDoc.querySelectorAll('base, script[src*="atari"], script[src*="googleapis.com/embeds"]').forEach(el => el.remove());
-                const catalogEl = cleanDoc.querySelector('#catalogContainer');
-                if (catalogEl) catalogEl.innerHTML = '';
-                const currentHtml = '<!DOCTYPE html>\n' + cleanDoc.outerHTML
-                    .replace(
-                        /const LECTURE_TIMESTAMPS = \{[\s\S]*?\};/,
-                        `const LECTURE_TIMESTAMPS = ${JSON.stringify(LECTURE_TIMESTAMPS, null, 4)};`
-                    )
-                    .replace(
-                        /let DEFAULT_REMOTE_ZIP_URL = "[^"]*";/,
-                        `let DEFAULT_REMOTE_ZIP_URL = ${JSON.stringify(DEFAULT_REMOTE_ZIP_URL)};`
-                    );
-                zip.file('index.html', currentHtml);
-
-                const audioFolder = zip.folder('audio');
-                for (const item of ALL_ITEMS) {
-                    const blobUrl = state.importedZipBlobs[item.id];
-                    if (blobUrl) {
-                        const resp = await fetch(blobUrl);
-                        const blob = await resp.blob();
-                        audioFolder.file(`${item.id}.wav`, blob);
-                    }
-                }
-
-                const zipBlob = await zip.generateAsync({ type: 'blob' });
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(zipBlob);
-                a.download = 'Botanical_Website_Ready.zip';
-                a.click();
-                showToast('✅ تم تصدير حزمة الموقع كاملة بنجاح!');
-            } catch (err) {
-                showToast('حدث خطأ أثناء تصدير الحزمة', 'warning');
-            }
-        });
-
-        // الحفاظ على جودة الصوت العالية (24kHz) مع تضخيم وتطبيع تلقائي
-        async function compressAudioBlobToDataUrl(blob) {
-            try {
-                const arrayBuffer = await blob.arrayBuffer();
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const decoded = await audioCtx.decodeAudioData(arrayBuffer);
-
-                const targetRate = 24000;
-                const length = Math.max(1, Math.ceil(decoded.duration * targetRate));
-                const offline = new OfflineAudioContext(1, length, targetRate);
-                const src = offline.createBufferSource();
-                src.buffer = decoded;
-                src.connect(offline.destination);
-                src.start(0);
-                const rendered = await offline.startRendering();
-                await audioCtx.close();
-
-                const samples = rendered.getChannelData(0);
-                const dataLen = samples.length;
-
-                let maxPeak = 0.001;
-                for (let i = 0; i < dataLen; i++) {
-                    const abs = Math.abs(samples[i]);
-                    if (abs > maxPeak) maxPeak = abs;
-                }
-                const gain = Math.min(3.5, 0.95 / maxPeak);
-
-                const buffer = new ArrayBuffer(44 + dataLen * 2);
-                const view = new DataView(buffer);
-                const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
-
+            // تحويل AudioBuffer إلى WAV Blob
+            function audioBufferToWavBlob(buffer, startSec, endSec) {
+                const sampleRate = buffer.sampleRate;
+                const startSample = Math.max(0, Math.floor(startSec * sampleRate));
+                const endSample = Math.min(buffer.length, Math.floor(endSec * sampleRate));
+                const length = Math.max(1, endSample - startSample);
+                const wavBuffer = new ArrayBuffer(44 + length * 2);
+                const view = new DataView(wavBuffer);
+                const writeStr = (offset, str) => {
+                    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+                };
                 writeStr(0, 'RIFF');
-                view.setUint32(4, 36 + dataLen * 2, true);
+                view.setUint32(4, 36 + length * 2, true);
                 writeStr(8, 'WAVE');
                 writeStr(12, 'fmt ');
                 view.setUint32(16, 16, true);
                 view.setUint16(20, 1, true);
                 view.setUint16(22, 1, true);
-                view.setUint32(24, targetRate, true);
-                view.setUint32(28, targetRate * 2, true);
+                view.setUint32(24, sampleRate, true);
+                view.setUint32(28, sampleRate * 2, true);
                 view.setUint16(32, 2, true);
                 view.setUint16(34, 16, true);
                 writeStr(36, 'data');
-                view.setUint32(40, dataLen * 2, true);
+                view.setUint32(40, length * 2, true);
 
-                for (let i = 0; i < dataLen; i++) {
-                    const amplified = Math.max(-1, Math.min(1, samples[i] * gain));
-                    view.setInt16(44 + i * 2, amplified < 0 ? amplified * 0x8000 : amplified * 0x7FFF, true);
+                const channelData = buffer.getChannelData(0);
+                let offset = 44;
+                for (let i = 0; i < length; i++) {
+                    const s = Math.max(-1, Math.min(1, channelData[startSample + i] || 0));
+                    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+                    offset += 2;
                 }
+                return new Blob([wavBuffer], { type: 'audio/wav' });
+            }
 
-                const wavBlob = new Blob([buffer], { type: 'audio/wav' });
-                return await new Promise((resolve) => {
+            function blobToDataUrl(blob) {
+                return new Promise((resolve, reject) => {
                     const reader = new FileReader();
-                    reader.onloadend = () => resolve(reader.result);
-                    reader.readAsDataURL(wavBlob);
-                });
-            } catch (e) {
-                return await new Promise((resolve) => {
-                    const reader = new FileReader();
-                    reader.onloadend = () => resolve(reader.result);
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
                     reader.readAsDataURL(blob);
                 });
             }
-        }
 
-        // تهيئة التطبيق عند التحميل
-        populateStudioSelect();
-        renderFilterChips();
-        renderCatalog();
-        updatePublicAudioBadge();
-        restoreClipsFromIndexedDB().then(() => {
-            const hasLocalAudio = Object.keys(state.importedZipBlobs).length > 0 || Object.keys(EMBEDDED_AUDIO_DATA).length > 0;
-            if (!hasLocalAudio && DEFAULT_REMOTE_ZIP_URL) {
-                fetchAndInstallRemoteZip(DEFAULT_REMOTE_ZIP_URL, true);
-            } else if (!hasLocalAudio) {
-                detectBundledAudioFolder();
+            async function collectEmbeddedAudioMap() {
+                const map = { ...EMBEDDED_AUDIO_DATA };
+                if (state.importedZipRawBlobs && Object.keys(state.importedZipRawBlobs).length > 0) {
+                    for (const [id, entry] of Object.entries(state.importedZipRawBlobs)) {
+                        map[id] = await blobToDataUrl(entry.blob);
+                    }
+                } else if (state.masterAudioBuffer) {
+                    for (const [id, [s, e]] of Object.entries(LECTURE_TIMESTAMPS)) {
+                        const wavBlob = audioBufferToWavBlob(state.masterAudioBuffer, s, e);
+                        map[id] = await blobToDataUrl(wavBlob);
+                    }
+                } else if (state.bundledAudioBasePath !== null) {
+                    const allIds = BOTANICAL_DATA.flatMap(f => [f.id, ...f.plants.filter(p => !p.noAudio).map(p => p.id)]);
+                    for (const id of allIds) {
+                        try {
+                            const res = await fetch(`${state.bundledAudioBasePath}${id}.wav`);
+                            if (res.ok) {
+                                const blob = await res.blob();
+                                map[id] = await blobToDataUrl(blob);
+                            }
+                        } catch (e) {}
+                    }
+                }
+                return map;
             }
+
+            async function buildStandaloneHtmlString() {
+                const audioMap = await collectEmbeddedAudioMap();
+                let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                html = html.replace(
+                    /(<div id="devStudioModal"[^>]*class=")[^"]*(")/,
+                    '$1hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto$2'
+                );
+                html = html.replace(/<div id="filterChipsContainer"[^>]*>[\s\S]*?<\/div>/, '<div id="filterChipsContainer" class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>');
+                html = html.replace(/<div id="catalogContainer"[^>]*>[\s\S]*?<\/div>\s*(?=<!-- حالة عدم وجود نتائج -->)/, '<div id="catalogContainer" class="space-y-8"></div>\n\n        ');
+                html = html.replace(/<div id="toastContainer"[^>]*>[\s\S]*?<\/div>/, '<div id="toastContainer" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>');
+                html = html.replace(
+                    /const EMBEDDED_AUDIO_DATA = \{[\s\S]*?\};/,
+                    `const EMBEDDED_AUDIO_DATA = ${JSON.stringify(audioMap)};`
+                );
+                return { html, audioCount: Object.keys(audioMap).length };
+            }
+
+            async function triggerHtmlDownload() {
+                try {
+                    showToast('جاري تجهيز ملف HTML الكامل...');
+                    const { html, audioCount } = await buildStandaloneHtmlString();
+                    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'index.html';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 2000);
+                    showToast(audioCount > 0 ? `تم تصدير index.html مدمجاً بـ ${audioCount} مقطع صوتي!` : 'تم تصدير ملف index.html بنجاح!');
+                } catch (err) {
+                    showToast('حدث خطأ أثناء تصدير ملف HTML');
+                }
+            }
+
+            const exportSingleHtmlBtn = document.getElementById('exportSingleHtmlBtn');
+            if (exportSingleHtmlBtn) exportSingleHtmlBtn.addEventListener('click', triggerHtmlDownload);
+
+            const copySingleHtmlBtn = document.getElementById('copySingleHtmlBtn');
+            if (copySingleHtmlBtn) {
+                copySingleHtmlBtn.addEventListener('click', async () => {
+                    try {
+                        showToast('جاري نسخ كود HTML...');
+                        const { html } = await buildStandaloneHtmlString();
+                        await navigator.clipboard.writeText(html);
+                        showToast('تم نسخ كود HTML الكامل إلى الحافظة بنجاح!');
+                    } catch (err) {
+                        showToast('تعذر النسخ التلقائي، استخدم زر التصدير كملف');
+                    }
+                });
+            }
+
+            const exportWebBundleBtn = document.getElementById('exportWebBundleBtn');
+            if (exportWebBundleBtn) {
+                exportWebBundleBtn.addEventListener('click', async () => {
+                    if (typeof JSZip === 'undefined') return;
+                    try {
+                        showToast('جاري ضغط حزمة الموقع والصوتيات...');
+                        const zip = new JSZip();
+                        const { html } = await buildStandaloneHtmlString();
+                        zip.file('index.html', html);
+                        if (state.importedZipRawBlobs && Object.keys(state.importedZipRawBlobs).length > 0) {
+                            for (const [id, entry] of Object.entries(state.importedZipRawBlobs)) {
+                                zip.file(`${id}.${entry.ext || 'wav'}`, entry.blob);
+                            }
+                        } else if (state.masterAudioBuffer) {
+                            for (const [id, [s, e]] of Object.entries(LECTURE_TIMESTAMPS)) {
+                                zip.file(`${id}.wav`, audioBufferToWavBlob(state.masterAudioBuffer, s, e));
+                            }
+                        }
+                        const zipBlob = await zip.generateAsync({ type: 'blob' });
+                        const url = URL.createObjectURL(zipBlob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'latin-flora-site.zip';
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        setTimeout(() => URL.revokeObjectURL(url), 2000);
+                        showToast('تم تصدير حزمة الموقع (ZIP) بنجاح!');
+                    } catch (err) {
+                        showToast('حدث خطأ أثناء تصدير حزمة ZIP');
+                    }
+                });
+            }
+
+            // رسم الواجهة فوراً
+            renderFilterChips();
+            renderCatalog();
+            detectBundledAudio();
         });
     </script>
 </body>
